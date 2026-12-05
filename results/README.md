@@ -9,4 +9,4 @@
 | `vision-recheck.md` | the post-fix contract output, including OCR and prefill | `python3 scripts/contract.py --url <lane> --ctx 524288` |
 | `needle.md` | the post-fix 60K depth needle | `python3 scripts/needle.py --url <lane>` |
 
-The benchmark summary is the recorded llmapibenchmark output. The contract and needle files were re-run against the served lane at publish time, so they are the current numbers for the same hardware and config.
+The benchmark summary is the recorded llmapibenchmark output. The contract and needle files were re-run against the served lane at publish time, so they are the current numbers for the same hardware and config. The battery JSONs record the custom model id the lane reported before the final model-name switch; the config in this repo serves the stock id `qwen4-35b-a3b-ud-iq4_xs`.
