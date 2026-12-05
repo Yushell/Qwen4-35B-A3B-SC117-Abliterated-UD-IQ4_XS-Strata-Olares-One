@@ -1,0 +1,3833 @@
+{
+ "schema": 1,
+ "tool": "tools/iq_pack.py",
+ "compat_bf16": true,
+ "source_shards": [
+  {
+   "name": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "size": 19922402432
+  }
+ ],
+ "tensors": [
+  {
+   "name": "blk.0.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "9a514886bc9011dc84d00c5378012b072e056c570e68480de21e915f8ded1200"
+  },
+  {
+   "name": "blk.0.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "615b205db77dc3044e3c3bd5df0f7b136bfb977118ddddaa2e91bd817583220d"
+  },
+  {
+   "name": "blk.0.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009765625,
+   "source_sha256": "6b3edc92a47634942f87940360ae1b142fb5a16001acca8ba4a8f39777f1c190"
+  },
+  {
+   "name": "blk.0.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000972747802734375,
+   "source_sha256": "fda43fbe78c4d21511973c89e15a392e95d64bc240aaaeaef668b5825ad07dd3"
+  },
+  {
+   "name": "blk.0.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0037384033203125,
+   "source_sha256": "d86a44049eba2f7a68559b1ee948779073275deb6c4ef7d35554060f52fb7479"
+  },
+  {
+   "name": "blk.0.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00024366378784179688,
+   "source_sha256": "d400134ab5eef64ead6b8447539189a230adb500f27285d5e52b9b69ba89d912"
+  },
+  {
+   "name": "blk.0.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000240325927734375,
+   "source_sha256": "4ffe1a9dfd55d5835348243fe4bee916c3f74e19d083fda25a5261521c570e72"
+  },
+  {
+   "name": "blk.0.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00028705596923828125,
+   "source_sha256": "4d55c48708e68134775d828623b95f2595471ad3d80c14f770e8031043723fb1"
+  },
+  {
+   "name": "blk.1.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "48a0737f36716cb016c6edd155254307cf21c4be5d8c97f93a05cafdeb3a4274"
+  },
+  {
+   "name": "blk.1.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "675a250510ef30672795a0f6d9dc3f9fd19e86619ee7b8de4432d49daeeb60d0"
+  },
+  {
+   "name": "blk.1.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0032196044921875,
+   "source_sha256": "f4fc97f12b9aa47572116db2a0fe08dffdfd370a8561252651908ff715321dfa"
+  },
+  {
+   "name": "blk.1.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009002685546875,
+   "source_sha256": "d8b78f031021c75eef193d29289ad938c053d1b5702ca14a25cd2f2628bbf633"
+  },
+  {
+   "name": "blk.1.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00386810302734375,
+   "source_sha256": "57baeedcea4d0c19567263dfaddd353d16f3d8d5435ff140ac3f89cffa8c0a4d"
+  },
+  {
+   "name": "blk.1.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048828125,
+   "source_sha256": "8330724123da4cbb2e805571cc1a770ce6af05c54de3a782168278ff9d799177"
+  },
+  {
+   "name": "blk.1.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048160552978515625,
+   "source_sha256": "55e2b26afb7335ec84281e95d085a249304202cc8567749940f45db2997e5b44"
+  },
+  {
+   "name": "blk.1.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000926971435546875,
+   "source_sha256": "046f1d659675834ec634c9ee4b6a974ce82e187254e226da29b2cf32ded64753"
+  },
+  {
+   "name": "blk.10.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "82b9f4d09fb05fddfd3c17fb86e27b9b5a3186cfd6be43965cd82550bbb92910"
+  },
+  {
+   "name": "blk.10.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "4bdb266df28a7f7257c7611b34c61ed5e04bc66ea8b1ba3cea770e111ecde525"
+  },
+  {
+   "name": "blk.10.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00278472900390625,
+   "source_sha256": "2fc2df9816770591739a4bf93f40900154b832df63d39540bb88df7602064f68"
+  },
+  {
+   "name": "blk.10.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048828125,
+   "source_sha256": "f9116e97de44af0c0a5ad6850308335b2d989675666e3bf6fdf1cab1788ff360"
+  },
+  {
+   "name": "blk.10.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0019378662109375,
+   "source_sha256": "ccd78592236638eed8ca4086cf6cb945d3f317a6d3d2ce8d5c811eadf4dc0594"
+  },
+  {
+   "name": "blk.10.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009403228759765625,
+   "source_sha256": "26a6180e911278f4b68174290e4826ebacd81ea26d31365e5d675796a219228c"
+  },
+  {
+   "name": "blk.10.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048160552978515625,
+   "source_sha256": "7bd7c5dd22a7c8e3a0b5baa49d29f19a47c61bf9f04331ec2c3e764bd803e315"
+  },
+  {
+   "name": "blk.10.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00043487548828125,
+   "source_sha256": "e37b3ec57f392d81dc2fc12d61072bacf64fc256b3eb3d1fc394feecc5dd6626"
+  },
+  {
+   "name": "blk.11.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "9f0ddbc6012ccdbc38aa3f0965ee749cc4f1fd6a84f2f142b29ba91fcb500902"
+  },
+  {
+   "name": "blk.11.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "2c9eb165962b87550096afa713679d26f89727b1734be0e69e9b1d1a0d28efc8"
+  },
+  {
+   "name": "blk.11.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0016326904296875,
+   "source_sha256": "bd23579721cda846176ab1012c375675b062fc5c9070d5f1e20ea159f30e90c8"
+  },
+  {
+   "name": "blk.11.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0008831024169921875,
+   "source_sha256": "b8b99dcc92ce3607de4160c54f2d0d83dcbb124b75f48573a81948a11085e851"
+  },
+  {
+   "name": "blk.11.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0017547607421875,
+   "source_sha256": "8d251fd2223b88b75e9321bad50cfddfeb2b3a7df3e4fb9b42609453fba1681d"
+  },
+  {
+   "name": "blk.11.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000972747802734375,
+   "source_sha256": "7e170b866a01d212f583f7146a02810397a0d977b87f15969876f65f0c52382b"
+  },
+  {
+   "name": "blk.12.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "333f30773b4b018d4dc5e8b27bcfef24222644a72b5fe696d8052f32ff5a44be"
+  },
+  {
+   "name": "blk.12.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "b5ecfcfd7828270fd4b4985a9770c6cc57b965e78bf06cabfc3ab52e590ea451"
+  },
+  {
+   "name": "blk.12.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00168609619140625,
+   "source_sha256": "90354eaacf4cac117179ea0400ed1e8fe3edea473c9834f309fd7d8d38d3c683"
+  },
+  {
+   "name": "blk.12.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0004863739013671875,
+   "source_sha256": "2b7a3989dd27e2fb7f69c69d5854b9522fc0bb2c02004799841e4827a5eb4460"
+  },
+  {
+   "name": "blk.12.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0019073486328125,
+   "source_sha256": "79c5e7ab152d541b34cec3fc30c30015c7e58fa513fe52ef1e0a67bce2bbf573"
+  },
+  {
+   "name": "blk.12.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009593963623046875,
+   "source_sha256": "4d14a51ee13174ca4c7f9935ff09e2cf1df67b5f5e8cee56d3cb7382d00bfd66"
+  },
+  {
+   "name": "blk.12.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0005474090576171875,
+   "source_sha256": "d3de225ad59c926d69bdcc93d258683ca582c27726ceb6c3ec97850642b7790a"
+  },
+  {
+   "name": "blk.12.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0004673004150390625,
+   "source_sha256": "0565b8083fd0668c14a13d93f325d707a67e19b50b4943c8b1bd980acf08ac6f"
+  },
+  {
+   "name": "blk.13.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "cc46cb67ce63f04439600ca767c3e7914eef0b300ee32859c0bba76f1d29617c"
+  },
+  {
+   "name": "blk.13.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "51ac4f578ed609ee33330e0b76051a9c9286a47a65db745d7c31e2ddbabf355b"
+  },
+  {
+   "name": "blk.13.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0033111572265625,
+   "source_sha256": "3913fb95e8160f0999244eea426142f8a296e46b7965da25326747cd35d46216"
+  },
+  {
+   "name": "blk.13.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000843048095703125,
+   "source_sha256": "1557e8395354e9f2bb936cd8d9cacb60f6f257fc0ada44fd9909eb2bfd574b62"
+  },
+  {
+   "name": "blk.13.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00173187255859375,
+   "source_sha256": "0dfe96f034c52e6eee2f913ef9adda1f3667ab66b2043ecdc89130c2afae54f1"
+  },
+  {
+   "name": "blk.13.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0004863739013671875,
+   "source_sha256": "fd1ded4935e2132b17129fa962a25cc02ce89bdc84052f70ebb6c0161d52952e"
+  },
+  {
+   "name": "blk.13.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000396728515625,
+   "source_sha256": "c0beebe4a520929bb6c4d7e8b210c60f88c293b272f8e2e40e21270e451bea92"
+  },
+  {
+   "name": "blk.13.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048828125,
+   "source_sha256": "2d02a0b803c14097c8140f8cf64b8056252507079a8d3b900a17b93d6b66523a"
+  },
+  {
+   "name": "blk.14.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "2cb83dba7c9f196c8258264be679e77aa50713e87c888b1ff1ca403768e6f246"
+  },
+  {
+   "name": "blk.14.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "1271a44475d78ca5ef7db7d751080a580f25a3e505f46b340cfaa5c4e282b8f1"
+  },
+  {
+   "name": "blk.14.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00194549560546875,
+   "source_sha256": "e2862d59b40d4ef52f6972164e3fc86c23955b249fccb40236e33c31ca8f0012"
+  },
+  {
+   "name": "blk.14.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000705718994140625,
+   "source_sha256": "75772a7febe8a70a38c0033b9ea9347112b06465f30da97f134350d344a04dcc"
+  },
+  {
+   "name": "blk.14.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001880645751953125,
+   "source_sha256": "4555ebd8ac75d90a5d8922066be2820f30ce45dadfae8da821d6060c19f4d09e"
+  },
+  {
+   "name": "blk.14.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0004730224609375,
+   "source_sha256": "6cbd160e3d4f74bdcfe9ef657eabf18ac036a01ba553a72f424bd239ff6460df"
+  },
+  {
+   "name": "blk.14.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0008754730224609375,
+   "source_sha256": "88471ddfd8fda81ed1664805ef04f13a0aef9aaedcd63909c37b4a8130faeaeb"
+  },
+  {
+   "name": "blk.14.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048351287841796875,
+   "source_sha256": "7c69c7a0bd68b0fdeb71c0605b59a2e0d854a3db6d389851d2388f598612237c"
+  },
+  {
+   "name": "blk.15.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "bfab39efbfd69356cf426528831fc39b07d81a59499f4f05d176279e355b1488"
+  },
+  {
+   "name": "blk.15.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "78ddb5ad4c196c3de0236d4aed25c7e2f579173e49aed057170e32bb98eeb8b3"
+  },
+  {
+   "name": "blk.15.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00188446044921875,
+   "source_sha256": "a6847ca407b0c6c58e89abe6536500eb197ac78fc567d167fb18ede376a5db8f"
+  },
+  {
+   "name": "blk.15.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00093841552734375,
+   "source_sha256": "063d2e655f173f9f9d3a892eba5012156868abdb53e09d4b13f766d6fd4666f6"
+  },
+  {
+   "name": "blk.15.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00194549560546875,
+   "source_sha256": "cac506a3134699aa6d0358ab3b24ec902da795983e2bec53ea401e26ff595ae2"
+  },
+  {
+   "name": "blk.15.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009670257568359375,
+   "source_sha256": "5a6fb4892164f14f0b361b632b3d8c484920c1e237a75a13f0e621346a814550"
+  },
+  {
+   "name": "blk.16.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "fd608f91f74246ee6f698014fac8c39f52ed3e8491a9d0bb8d047f3dc4d15974"
+  },
+  {
+   "name": "blk.16.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "a09011cab849db542867d0d8aa7cb32d3bdcad25ec11b4bb272262d747658d36"
+  },
+  {
+   "name": "blk.16.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0038909912109375,
+   "source_sha256": "49dbb0364a320a4de46699cb231639e14413e153b524fde5d1ff7f3ffdef9ca4"
+  },
+  {
+   "name": "blk.16.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000972747802734375,
+   "source_sha256": "d56ac5270aa03f85a566131a86ff6deee5ba9d0a72033da1f98ff7c3c77a3373"
+  },
+  {
+   "name": "blk.16.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00103759765625,
+   "source_sha256": "0ce8df531ea7c8e90b59752427b204aadd2190fed1e88bd19d22ec8cfb60b5ef"
+  },
+  {
+   "name": "blk.16.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009098052978515625,
+   "source_sha256": "001b6339f98f826ab19de8d8ad512711f1f995a8b050282b26fc687d2f0fd105"
+  },
+  {
+   "name": "blk.16.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00091552734375,
+   "source_sha256": "462034d3166bf7fd424ac0027dce484505446aa81da67ded03841359f3758aa2"
+  },
+  {
+   "name": "blk.16.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000720977783203125,
+   "source_sha256": "097b441ef31148c507622f95faab0c4cc6fd8d2ed6c8204ebd1df4659da758cc"
+  },
+  {
+   "name": "blk.17.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "5e869b7adf67dc9fd5689f0c316fffdb01a0c54ea6ee9926124b579e1f8908d5"
+  },
+  {
+   "name": "blk.17.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "3c5709e8f96e268b18475ca3843c0a677d5d0826012ab01f7aa08797a70dbf81"
+  },
+  {
+   "name": "blk.17.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0019378662109375,
+   "source_sha256": "80f1d6bca80c7c4fb8655f61ce754fd624fda035aa81d62367d12f7eddff22ef"
+  },
+  {
+   "name": "blk.17.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009746551513671875,
+   "source_sha256": "485c1b9f533156a10f0a88eb4663d3b781f66baa5e844a22c14c153cb1e9eaad"
+  },
+  {
+   "name": "blk.17.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001766204833984375,
+   "source_sha256": "877f1c017a6be968d0fc4e6d46183b51cb84380490b49220f7ada3b1d3e2322d"
+  },
+  {
+   "name": "blk.17.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00093841552734375,
+   "source_sha256": "66e25ca0ee432f29965d7f207a46e8322925084a9bc10eb1a5011351df457a0a"
+  },
+  {
+   "name": "blk.17.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0007476806640625,
+   "source_sha256": "65abf79d507b3664d8fc66b1320b24ac347b79db005f379c08a8090ea9abcfee"
+  },
+  {
+   "name": "blk.17.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000484466552734375,
+   "source_sha256": "65a00db4c7c8ce51449734b22c4e39798a5ced22ef04b42abc1cf30417de9b8f"
+  },
+  {
+   "name": "blk.18.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "e6115d1382e1608627b196a3ad1e2d3a146f41d343e132e1141e28bb3ee37abb"
+  },
+  {
+   "name": "blk.18.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "a8558b1b4362236bfaf3c9eb3c2ffe5aad8dd9d82c8cfa0b6ba9f1c2b87a446f"
+  },
+  {
+   "name": "blk.18.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00194549560546875,
+   "source_sha256": "82d6681edda9a4e2347b185e03a959ea83a958631b091101e68fafacf7884481"
+  },
+  {
+   "name": "blk.18.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000484466552734375,
+   "source_sha256": "e610aae9f5fb4856cdd0c5b9df0a86620617953fa552a03c81f3035ac2dc15c6"
+  },
+  {
+   "name": "blk.18.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00173187255859375,
+   "source_sha256": "53659941d8c0b2e732b3626c37a51603d1a097e5346787233cf39059d4849edc"
+  },
+  {
+   "name": "blk.18.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048065185546875,
+   "source_sha256": "57a6901c22bcc899ae803fefaf195543acab1969469c3f18da7f505c1c46a534"
+  },
+  {
+   "name": "blk.18.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000762939453125,
+   "source_sha256": "abfce3a23204d573ccccdfc1d5aafd9a2d2581787fa1880b21f31d37db106fbd"
+  },
+  {
+   "name": "blk.18.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000484466552734375,
+   "source_sha256": "64154a6dfd946cb7849412ba3899501be82e9f7f46a2d164a84cf8916aee75e3"
+  },
+  {
+   "name": "blk.19.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "61b563e792fa3739a9bbc6f5c7a2aa2e637e582d134d8d0c0f8cd1104da002bb"
+  },
+  {
+   "name": "blk.19.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "340a6e73ec16bb9837ad4f9d3101b78f19793cd6dfb289502fc0889c38565ade"
+  },
+  {
+   "name": "blk.19.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001953125,
+   "source_sha256": "f8b12bd411cbfc86497fc7d8eb9d8b13572b15944f1e21e451760d0483078c42"
+  },
+  {
+   "name": "blk.19.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009765625,
+   "source_sha256": "975486def3fc9a932328b9f32a049e6e8d667112bc02fdf794745db8d0e1f4fd"
+  },
+  {
+   "name": "blk.19.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001953125,
+   "source_sha256": "dc9fe048b2af1eda7a229e0df912cf6ae982e49a0fcdeaa643fd737a986c4516"
+  },
+  {
+   "name": "blk.19.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009708404541015625,
+   "source_sha256": "9108acf05613fd753cf325bd745bc37eb87f87ac74f54cb467ebadf1db220bd2"
+  },
+  {
+   "name": "blk.2.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "d10ed112cfdade07ba2357341c63de1e17109e92646f1613cd18cc13c0f1d8e1"
+  },
+  {
+   "name": "blk.2.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "5e8f7e7bf133bdf160274abf8533e31d4ebbb98c8f9863aae5d45cb91b67b870"
+  },
+  {
+   "name": "blk.2.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0034637451171875,
+   "source_sha256": "c20852d9e3a50a7f25cf8ad8b70156841b519f176968c21660bb51cce7cf88d1"
+  },
+  {
+   "name": "blk.2.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000812530517578125,
+   "source_sha256": "908bbdc23407b3a270e298d5a9acd0d10b3b0d836f3f8d7afe864cf106b83c12"
+  },
+  {
+   "name": "blk.2.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00194549560546875,
+   "source_sha256": "ba7a7ee6a4e8ad0aba34c176a6ad5914b035d4fa8305af6e26cb753bb4b6d25e"
+  },
+  {
+   "name": "blk.2.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048732757568359375,
+   "source_sha256": "743e57529e4f5eedd0a76721dfb72b538a3380644c6aa093600b3772c9cc9011"
+  },
+  {
+   "name": "blk.2.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0004825592041015625,
+   "source_sha256": "69b14e1a452fa6759134a6cff4b5e3bb9cb8801ff54ce180b18967e84d55de21"
+  },
+  {
+   "name": "blk.2.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0004863739013671875,
+   "source_sha256": "d3d7f727289bf9c1dd20e2328f147e8114af0f513ab1e6e81813abe5ce3c2d1d"
+  },
+  {
+   "name": "blk.20.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "e222a862067cf19dd95de239a6ba9a453957f89f765ff12485e4a11477c02641"
+  },
+  {
+   "name": "blk.20.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "10257e08997e1eef5acb7b42a08fb7295b1bf61e4e52454e39ef8f1bccfd51c9"
+  },
+  {
+   "name": "blk.20.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0019378662109375,
+   "source_sha256": "d75cdc20e3849c7b4eb58b9c3254edd8f366c8b3e9dea9c92fb35cb82c115f8c"
+  },
+  {
+   "name": "blk.20.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048732757568359375,
+   "source_sha256": "4199db6763157d3b7cff444043d2fd9f67f725d4103c810f1b3dda8d59a7f2bd"
+  },
+  {
+   "name": "blk.20.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0013885498046875,
+   "source_sha256": "5f8ca1dca2fee7e4a2567c8625c0c39ae1736002ad38e13028e598c262b0a5ef"
+  },
+  {
+   "name": "blk.20.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0008411407470703125,
+   "source_sha256": "b69f22ba52f79d2c4577fe992e629392458603a58476bb6111cfe6f95c020b43"
+  },
+  {
+   "name": "blk.20.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000865936279296875,
+   "source_sha256": "a6c60296051dd784d70a448dbf66cb2376a2f1e40c5d035c090347a6f7dad1cd"
+  },
+  {
+   "name": "blk.20.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009059906005859375,
+   "source_sha256": "fabdf268e7de567974607568eb896901a6e6baaebe739554a5d9e690bfed6a3a"
+  },
+  {
+   "name": "blk.21.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "40ef7303c7dfc52b8ada223172e0981fd0ac8283d1827baa0e695451a550b7e3"
+  },
+  {
+   "name": "blk.21.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "7525370407266f99fa94973a62fc7592884e563cf2901428c633f0388a991c8e"
+  },
+  {
+   "name": "blk.21.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001934051513671875,
+   "source_sha256": "bf09fcc5736560bb95fa7b33453cf08fac658a496a5d1cfc3590971abe302feb"
+  },
+  {
+   "name": "blk.21.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048542022705078125,
+   "source_sha256": "683e97c1a835dff93242a101161e1096d311996c62f6dff17848a2fcd574316d"
+  },
+  {
+   "name": "blk.21.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00154876708984375,
+   "source_sha256": "751ddc4f56aff8dd9b0f96ae7b32cd73b6737dbed8e154e2934d7778cd43e21e"
+  },
+  {
+   "name": "blk.21.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048828125,
+   "source_sha256": "2217eea79abf00cb56cb970f616218b083b90dd06590fd71247bc7439b13c563"
+  },
+  {
+   "name": "blk.21.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000774383544921875,
+   "source_sha256": "881c8dc2caa07389df54cce97395cdda45b4beac9bc8134fe30c1dbb1572dcc3"
+  },
+  {
+   "name": "blk.21.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000484466552734375,
+   "source_sha256": "eae5481701bd3b48831d346d0bd9aaac23b4fea07dfe12ea80f252eb1c592c6f"
+  },
+  {
+   "name": "blk.22.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "13d79e82ef885b726e1993bedbb5ef7e10e344521eee391eddbad6a1daa60276"
+  },
+  {
+   "name": "blk.22.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "0c2b5ca164de27ec364460e1d4f73ae75b63a9df88dca5e2590b6f19ebcef5a4"
+  },
+  {
+   "name": "blk.22.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00368499755859375,
+   "source_sha256": "7c46ccbdfca72feadcdba80efc9da44840849394f1cf803550833ff550e40b58"
+  },
+  {
+   "name": "blk.22.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000484466552734375,
+   "source_sha256": "ec7c65df775ee045b931c18689b927d35fbfcf48a4a91aaa95c335fa748d7da7"
+  },
+  {
+   "name": "blk.22.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.002655029296875,
+   "source_sha256": "3ca4b27c781b2bf8acc5f94c21ba9269275b263f5cbedcf7d3bfe8291cbf1b98"
+  },
+  {
+   "name": "blk.22.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000858306884765625,
+   "source_sha256": "dbc7865a02e5783325837bf67f3f7412acbe99084bc8704af90fa2153c7ffdc4"
+  },
+  {
+   "name": "blk.22.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00083160400390625,
+   "source_sha256": "48bb4ba1eec457708aea49464ccf12796dd3a2de2c126607422ac16bbe8be84f"
+  },
+  {
+   "name": "blk.22.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0004825592041015625,
+   "source_sha256": "0c1cda00e40705279f27059586c52fc0bd080cf7b1a04a4dba76d2ccaaf4389b"
+  },
+  {
+   "name": "blk.23.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "efc9011becc7533ec1f79992f1962860f4fc2bd8c53615700d45d17500b5cb61"
+  },
+  {
+   "name": "blk.23.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "c59624b8aeefb50a82980c7f3ce6cc5cfc0445d970f78cd184c3733ba254d6af"
+  },
+  {
+   "name": "blk.23.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0025634765625,
+   "source_sha256": "d9f2f5d3c2e6814bd6daf41dc75d7ca4d526a114e6c7d527af4004f72ab15b36"
+  },
+  {
+   "name": "blk.23.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000881195068359375,
+   "source_sha256": "7d93fea04732825a6e9ab17578d57a4f5843b3dc44387ba35915c43e83145ac4"
+  },
+  {
+   "name": "blk.23.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001922607421875,
+   "source_sha256": "58f1b6cb4a02855ffe121839108a14f4c264b5b08e410769f8b89a2686bc20d7"
+  },
+  {
+   "name": "blk.23.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0006237030029296875,
+   "source_sha256": "d263f9acccf26d4e0146e9552ee6c8859cd909624697520f5c27db04a3c6ddda"
+  },
+  {
+   "name": "blk.24.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "9cb6ada6d3c1b8dc4700c3e2feb2c30cc91922fcf02aad873baf7005ae96ee84"
+  },
+  {
+   "name": "blk.24.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "6dd25ac79ce9415dd27a93d674a3c8feb36832d6b4a772231e6882d2e3370277"
+  },
+  {
+   "name": "blk.24.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00171661376953125,
+   "source_sha256": "e91bc5aa7c5f51fff62dd52725f96abf8b172a065b2c150dcb238e578f60e305"
+  },
+  {
+   "name": "blk.24.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000774383544921875,
+   "source_sha256": "a8ae22f3f2bd673e4ba9cda6f2a4594576d8961b455e45577edffcaf234757ce"
+  },
+  {
+   "name": "blk.24.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001949310302734375,
+   "source_sha256": "618781451a55c273e71a63ab3b556fae3d2b6e4c523ba38b84d77ab2320a3994"
+  },
+  {
+   "name": "blk.24.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048732757568359375,
+   "source_sha256": "d9f4b5a5983433878e7113a2c820a9451114d78dddc116aeaded90cf54adfe43"
+  },
+  {
+   "name": "blk.24.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00086212158203125,
+   "source_sha256": "1235dea757dfbd8c4279525ee3c91e86985102358e0b6e9b532b9a2aaca94863"
+  },
+  {
+   "name": "blk.24.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000827789306640625,
+   "source_sha256": "aebb77607d7dd0e5b4d326afdb478c22bbc3363bac42ff78d97b7860d7e0051a"
+  },
+  {
+   "name": "blk.25.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "7dc8481e81da6a7d57791fb3d649eea82bec23157988a92602a28dc3b82a4f3a"
+  },
+  {
+   "name": "blk.25.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "085db5bcfa42567dac5bbf97d8f5767371857846026c06e98f745c292d8bb800"
+  },
+  {
+   "name": "blk.25.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0019378662109375,
+   "source_sha256": "5199467170903b16c13ee88ebb8690e2412a231c465cf2bb473772bed5ae7dfd"
+  },
+  {
+   "name": "blk.25.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048732757568359375,
+   "source_sha256": "e64df0129e5af97085dbe22d5fcf8bd6e3bf1773b6d201d55e8aad97c20f7633"
+  },
+  {
+   "name": "blk.25.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00194549560546875,
+   "source_sha256": "e53524d8f1c167aec51b57d3bc3a8475a0fc12bcaa972ef78cca05cab701a79d"
+  },
+  {
+   "name": "blk.25.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00093841552734375,
+   "source_sha256": "8e21e0a90b3ce1915ed33cf3576ed97826141c428994b9194caa8ba21cd261f7"
+  },
+  {
+   "name": "blk.25.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0004405975341796875,
+   "source_sha256": "329a4284fa7ef186956fb85f662e471ab820d0279320930576e3e7cb71f10ffc"
+  },
+  {
+   "name": "blk.25.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000469207763671875,
+   "source_sha256": "2aa4954f243db9af5cc29a5f01ab98d413e84ff10f0304c77b8c3cded5a831e9"
+  },
+  {
+   "name": "blk.26.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "1cbf973c24efa2ff5277e650cb022e679ef935c1b7a71b0ed0ea74d08dc21fd5"
+  },
+  {
+   "name": "blk.26.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "efd4fc9fe606403dae04177b6d3191e149819d3213fc5ae53423d151c0c84155"
+  },
+  {
+   "name": "blk.26.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00173187255859375,
+   "source_sha256": "2914361ee660161417d2a543949485482a93c5c331c3cc959cfdcb38d8f23936"
+  },
+  {
+   "name": "blk.26.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0004825592041015625,
+   "source_sha256": "fdb49245a31e519a728642aa597c4b355f62804011178f16741d62a3dfb70295"
+  },
+  {
+   "name": "blk.26.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00185394287109375,
+   "source_sha256": "1a6d3da95538e7063969addf2ad09ec8f2fafdd99cbfb97b06c2cccc4fdf0785"
+  },
+  {
+   "name": "blk.26.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00096893310546875,
+   "source_sha256": "1143db4b6c741d68614a717c4bd1c84fddb29470ffd5b241e4d379fc18c8f7a9"
+  },
+  {
+   "name": "blk.26.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000469207763671875,
+   "source_sha256": "4f5b1bd6a61e8e131767bd2de13c34ea4f78390b8c509b8a8cdefcdc4c713985"
+  },
+  {
+   "name": "blk.26.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00047206878662109375,
+   "source_sha256": "74c4ebc9f380acae8b7b15abb47afa21c3c3202df977af9e89b4bf59baf35001"
+  },
+  {
+   "name": "blk.27.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "093adb1d1ced0f28966e56c0aaccc64433a757cd8913d7da3b819ba436fbfeb9"
+  },
+  {
+   "name": "blk.27.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "2fdbbd434f2f52f05c945c042e90b26a3e36c21b5d47c58fc141838b81852c3f"
+  },
+  {
+   "name": "blk.27.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001918792724609375,
+   "source_sha256": "bf04bc77e3c0b0d2614f30e3a461bdc9d29ae3a89ffd978650de2f0affa1f674"
+  },
+  {
+   "name": "blk.27.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0004863739013671875,
+   "source_sha256": "e0a154c2afdffc21c54a68d4ced7b4b22e0aac62a1dd6fe089c4aab32d449d30"
+  },
+  {
+   "name": "blk.27.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00183868408203125,
+   "source_sha256": "4197fb342b524c60fcf13592344995b21245245d897138a1d4dcdac08dc70c38"
+  },
+  {
+   "name": "blk.27.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048828125,
+   "source_sha256": "922e1b1b2f1b8aa149c4b6f6450464303c9b713b9f860e7b8abb56201c84df87"
+  },
+  {
+   "name": "blk.28.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "ecd9c99725d85c8e10af25d42845d8a458a0cbadc1155e348eba2513b6a0f0a7"
+  },
+  {
+   "name": "blk.28.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "2070bb30044852d8538d97d80ced80f5c7118cacbf187b92f616cd64ca7d2ab0"
+  },
+  {
+   "name": "blk.28.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001560211181640625,
+   "source_sha256": "a526a40dff3a185c7bc1ff81dec7fd9e9d1e7630e5e41a1da29ae65abfc9c673"
+  },
+  {
+   "name": "blk.28.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048542022705078125,
+   "source_sha256": "2f5571840c6cb5151470881319f8394c20fd57011ac888cfa6442cd68e0c7905"
+  },
+  {
+   "name": "blk.28.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001922607421875,
+   "source_sha256": "f0199b1ee1da2a6ed0d4bc85c06239b112f66fe97f2183ff1396b803cb9387d6"
+  },
+  {
+   "name": "blk.28.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000484466552734375,
+   "source_sha256": "66aabc64a2dd2dd307a37684267d5f318c4b1c0ea775fd8840186e1af33c3fec"
+  },
+  {
+   "name": "blk.28.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000568389892578125,
+   "source_sha256": "d0191b8bcc4d439f5bf1e18c84e71ec86e7e88a4fd43c7e42f8b92f0c19dc45a"
+  },
+  {
+   "name": "blk.28.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0004863739013671875,
+   "source_sha256": "5efa6b18a11135e08bcda9cc42df4322050ca39668c60cc8b3a26b6f0f6e1de4"
+  },
+  {
+   "name": "blk.29.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "21f713e8e6b24b0b86854f55054ff1afac6a9f051d8413dc1a95c83df922afad"
+  },
+  {
+   "name": "blk.29.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "fea3c0bd68e8014fafbcbe13576d115956c4f151c2f3c79a8d09c500b30e15ae"
+  },
+  {
+   "name": "blk.29.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00191497802734375,
+   "source_sha256": "e0dbbd22dad977db6fadc096396b076e8f209fc34937bc3e28f8a4f6d122a91e"
+  },
+  {
+   "name": "blk.29.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00083160400390625,
+   "source_sha256": "81d4a50c824c4824ec44f1c344ec258f41f5327aa2bb5eb948bcc8554d6b16fd"
+  },
+  {
+   "name": "blk.29.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001750946044921875,
+   "source_sha256": "8319f181559c3a64eb180fbdb467c928866a81baa2f7ec3c4f14a6b9e3035279"
+  },
+  {
+   "name": "blk.29.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048828125,
+   "source_sha256": "f9b8689bc70501e2e589fdbab17bc391ca1c36de8ba51f55f0f4ed3fbb97bf01"
+  },
+  {
+   "name": "blk.29.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00024366378784179688,
+   "source_sha256": "92204aeef330aef03df64b207966aeab41d22da2e7d997b4f805c069a0418c45"
+  },
+  {
+   "name": "blk.29.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00047779083251953125,
+   "source_sha256": "1819073059c1e9343fcc5d0526514982bbf2b57b8410b850a472b775e80e3fb1"
+  },
+  {
+   "name": "blk.3.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "ce0a6a499c039a53768fa86bd93a7652249f500f19eccf986fc34a6c91923cc6"
+  },
+  {
+   "name": "blk.3.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "f0e824d5c0a4ce04cce4a621fed8a4e00e5b8d6304ecd47c5d289f271e6e3ccc"
+  },
+  {
+   "name": "blk.3.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001857757568359375,
+   "source_sha256": "1e18512c134df3d30346358df9ccf2f80060499ac619fc6045ac3981409cfdda"
+  },
+  {
+   "name": "blk.3.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048732757568359375,
+   "source_sha256": "c6a4573ecd200c945fb55437a1fdbfbe4cd5814dc310c23499f03ebcc2442818"
+  },
+  {
+   "name": "blk.3.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0031585693359375,
+   "source_sha256": "7b6408aeae97d6a5012651ad8ff8f0d2941a32017483d5b0c90abe8018a0c185"
+  },
+  {
+   "name": "blk.3.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0004863739013671875,
+   "source_sha256": "5f21fc8330fa5a94f59191bceb8c6420b8509e6a66c474b2cb4ff6f48d5e993a"
+  },
+  {
+   "name": "blk.30.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "b93eb6e2d83f2c1a0926eb8cbb15b3183e0973337a5e524fbf66b20f3107b6d1"
+  },
+  {
+   "name": "blk.30.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "29b13f71f254581c20db428b40b811ae71f7b9f12e959668b62edb219a0c7909"
+  },
+  {
+   "name": "blk.30.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.003662109375,
+   "source_sha256": "371f5692436cb884acd09fc1e0822b22ac3dc2e2f2d53053ddf547ab04f53b47"
+  },
+  {
+   "name": "blk.30.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00042819976806640625,
+   "source_sha256": "d626e2afa1635ead158a33f67d1b3f2ce8a918be794c5641cc5710bd718589eb"
+  },
+  {
+   "name": "blk.30.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00189971923828125,
+   "source_sha256": "89047cfc1af3995573812a2fd24b42b402fc6aa1b510da4fd50997c39246fa11"
+  },
+  {
+   "name": "blk.30.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000774383544921875,
+   "source_sha256": "7f8b817ddaf43edb0dfe3441e57888c27d2a7da11298638e7366b199eefaa551"
+  },
+  {
+   "name": "blk.30.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00052642822265625,
+   "source_sha256": "f056e3133669aabed2c66382c89208cc2c5b66f53438bb471ee88c6c979a4a9c"
+  },
+  {
+   "name": "blk.30.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048351287841796875,
+   "source_sha256": "e2740406f8d1ba250a733c518182ecf5b633e2d1165dcbde87fc91001dcae808"
+  },
+  {
+   "name": "blk.31.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "893175e908661a7613ba7a5d7ec706e7af75ab32ae3b2c6e0e8c2781e0bc4df9"
+  },
+  {
+   "name": "blk.31.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "70636f672280dcc09ded6f4cc74d69e5b503b84c72df26a94b0853915d8814aa"
+  },
+  {
+   "name": "blk.31.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00194549560546875,
+   "source_sha256": "6ff058aebd04179160709ec3ad347ea4b8a5b9b61def20a8a904a8b3db91ddb7"
+  },
+  {
+   "name": "blk.31.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00084686279296875,
+   "source_sha256": "4974c9c0fac7e40ed286441fbf6d3420bedcd385cfe00aef283e5203c3506004"
+  },
+  {
+   "name": "blk.31.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001918792724609375,
+   "source_sha256": "423a3a3d003d30fc225ea653bc72958e1eed77842f708cc02e7f71d40ef13bad"
+  },
+  {
+   "name": "blk.31.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000919342041015625,
+   "source_sha256": "bce6a8949d3fe573eb6a9111203518bccc04c79277defc166ab13b1bf8c4b5fb"
+  },
+  {
+   "name": "blk.32.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "8de9b7b465a43cc013b0d65622c77744d2e2bc22f9476d3a844d4a9c421cb484"
+  },
+  {
+   "name": "blk.32.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "7702a887880fad1035df576b86d916a3ee05f5bc112a1e1ea48ff33861236830"
+  },
+  {
+   "name": "blk.32.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00194549560546875,
+   "source_sha256": "3830ac333f44da712fa7ba360f88cd9fdbef999d5728d6b65e05e89d54aae4c9"
+  },
+  {
+   "name": "blk.32.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00080108642578125,
+   "source_sha256": "eee3877abd90528105ab57c631442d3c70b9660856010e18701e1fd741b6f363"
+  },
+  {
+   "name": "blk.32.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00194549560546875,
+   "source_sha256": "c819aae36af1b82cdb357b7efd739536e655aa17ab4c74032ed710fdafaa55ee"
+  },
+  {
+   "name": "blk.32.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000926971435546875,
+   "source_sha256": "d97bd6e781055e46017691ba1d2a80b75ad1d6b6cde203ea5090231c5cab5a65"
+  },
+  {
+   "name": "blk.32.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000804901123046875,
+   "source_sha256": "3469f6916bad7ef03ab30804d56fae9023aa39f8ce5aef67cc2459f7ad124740"
+  },
+  {
+   "name": "blk.32.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00047206878662109375,
+   "source_sha256": "c9371697ddfd4584afa37474fcce41a7dcb4f7a8f9086adf34392ca51de1d7de"
+  },
+  {
+   "name": "blk.33.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "98099e052e706c3d4085e1f57b90759f542d196458af019e21654da2c68fbfd1"
+  },
+  {
+   "name": "blk.33.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "b3edf7a134c15a1470def2a985947d23554d2154c36d694ec4caefa6f9de5e16"
+  },
+  {
+   "name": "blk.33.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00194549560546875,
+   "source_sha256": "b3f9dee2dba797a52d094b58267070a60a799e86a3b3a8ba8bbce9760ff85d2b"
+  },
+  {
+   "name": "blk.33.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048732757568359375,
+   "source_sha256": "d2b0f41fe3ede4212224e86a269839eb2627960378cf7367b34f178b9011fc30"
+  },
+  {
+   "name": "blk.33.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0019073486328125,
+   "source_sha256": "e73da860d2ffbd0bd1167db3e04aa2f62ae076b192ed82711b0296b4bf031511"
+  },
+  {
+   "name": "blk.33.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00096893310546875,
+   "source_sha256": "157247ba0c1d270ab1bcf1ec4d99d13cd08b191684d13b92cb11daf143b3b8b0"
+  },
+  {
+   "name": "blk.33.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00024318695068359375,
+   "source_sha256": "79f3c1c44931a65ec6ed9cf2faa8e0023e7f912a745772f0cf7472ea576a7855"
+  },
+  {
+   "name": "blk.33.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00045013427734375,
+   "source_sha256": "396adbb5bf34cafa009536108555f66e024936db685986795a5885b33bd45ed1"
+  },
+  {
+   "name": "blk.34.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "8fb5084a2aeb74672281d0af84915fa9220b2e5e11e621a9ee5c950718ed43d2"
+  },
+  {
+   "name": "blk.34.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "3ea0645c53de31b50929a9cf2a3450d179f655de6301d42736e28c55cf3be483"
+  },
+  {
+   "name": "blk.34.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001949310302734375,
+   "source_sha256": "93b17ac139f0546756c329a0cd5a4705f1dd6fb43305fb4ebbb1b8528b44e389"
+  },
+  {
+   "name": "blk.34.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000484466552734375,
+   "source_sha256": "22b257cd191f93d25e7899c66b60554537b8e46722f83690c6295053356fa5c9"
+  },
+  {
+   "name": "blk.34.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00180816650390625,
+   "source_sha256": "83c3b6ed052a079d2f60fe4c59807ea15800c71c65720ed96467fb323aee2b30"
+  },
+  {
+   "name": "blk.34.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000949859619140625,
+   "source_sha256": "b344c06577b941471f4b53609414d990eaabdb7c424bb8a0114a47e3c14e512f"
+  },
+  {
+   "name": "blk.34.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00043487548828125,
+   "source_sha256": "f674b95d21f0e641aaf2774960416787a52b154dca4a49d5d35a581f29bec6e1"
+  },
+  {
+   "name": "blk.34.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0005702972412109375,
+   "source_sha256": "2bd90dd92934c739d13a78c63175c1662fe327a2a4035f033ccaf7ef9e79f652"
+  },
+  {
+   "name": "blk.35.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "57aee3e0a567162ff844b833edbbc6dd1ef7fcfbabbac0d720802759a38e41aa"
+  },
+  {
+   "name": "blk.35.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "25efdc02628c0ad6da5494c3f5ab0ba71c93f2e659ddd4d71df9b9332a65730b"
+  },
+  {
+   "name": "blk.35.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001922607421875,
+   "source_sha256": "0ac859620098a2ccb2dd1422b9c2eab7250f018ea4a06b44c2e383aa43d0e281"
+  },
+  {
+   "name": "blk.35.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001613616943359375,
+   "source_sha256": "18eeccf471cb033af1e3f81797b8b2038a1ac1f9f711fc327938b634e230ae7e"
+  },
+  {
+   "name": "blk.35.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001922607421875,
+   "source_sha256": "3708fb3b666e67a9f74861d5caa9e53b4c6686fc9b83b51afed75ec31ab230d9"
+  },
+  {
+   "name": "blk.35.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000850677490234375,
+   "source_sha256": "334bed10527d05a7b5b9870a60c144bb4309d36a76054dae5ed6ab3a9e9380b3"
+  },
+  {
+   "name": "blk.36.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "03fcf8485fea638648305110d5f35e3df99955d734d5ee5e6a3bb0a094eadbde"
+  },
+  {
+   "name": "blk.36.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "76ed7747fdcfd70b51ffca07ca667f11459d1636225868866b369e2a31e96d0e"
+  },
+  {
+   "name": "blk.36.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00287628173828125,
+   "source_sha256": "4e257d4ef7b04d66a770155fc16f0c3932f3454f95ec8fe4c9da17e2bcdb0de1"
+  },
+  {
+   "name": "blk.36.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00070953369140625,
+   "source_sha256": "29b0eb3a5912f6b788e2f8b1a395392678649d6540c2aba838d0af12aea6106f"
+  },
+  {
+   "name": "blk.36.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001949310302734375,
+   "source_sha256": "904ad2393897fc0acb3541ac6ac64f8261f753c9854af4d162cf70d4b1d4e67b"
+  },
+  {
+   "name": "blk.36.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048828125,
+   "source_sha256": "819c1967071a1f24a21c9229c258e0851547a3355bb4b57083372f7c1d2145f7"
+  },
+  {
+   "name": "blk.36.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0004329681396484375,
+   "source_sha256": "9990130345719793d56f412cf2f16cada63e9735d182d4f1b854a5f4eb504748"
+  },
+  {
+   "name": "blk.36.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0004787445068359375,
+   "source_sha256": "9e34ff86d81aa157aa8ec07dddb9b3532f91af0bb9de69b84567d9d4d0dc4853"
+  },
+  {
+   "name": "blk.37.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "c1fb8022c28bc8bcc360b5da86bad2b6cb457adc5e5234827e689a4ca80c899c"
+  },
+  {
+   "name": "blk.37.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "a3c5105f3e0a7cdf066ab1e08b200511ccddeafb4a8c52f4902be102f99a99ab"
+  },
+  {
+   "name": "blk.37.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001949310302734375,
+   "source_sha256": "967588ae8bc8ae86a80b4fc602f0b4800849e67a749536b953ea6635f602dd2a"
+  },
+  {
+   "name": "blk.37.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000457763671875,
+   "source_sha256": "20f369e1e4838352e26e4237932149c3ff5312f2c23ed6d7f9638713059a2b97"
+  },
+  {
+   "name": "blk.37.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00188446044921875,
+   "source_sha256": "156c574789ceb740c4988eb28f63205f5ea6f0890266787354a4e410efc29973"
+  },
+  {
+   "name": "blk.37.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000484466552734375,
+   "source_sha256": "f5cb810c175ec1d4ba9c51b98525606af50a4e8420fc6e81c2167848200ad349"
+  },
+  {
+   "name": "blk.37.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0003814697265625,
+   "source_sha256": "6c61bd45cbd8c2d1710957c6097ae5f4565d9010e7a0e07fc7516c3ca421ffb6"
+  },
+  {
+   "name": "blk.37.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000484466552734375,
+   "source_sha256": "0469317f3d76070c8c4eff72ea181d55434be8abf4bbd57ac8390bf672a0f19a"
+  },
+  {
+   "name": "blk.38.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "31addc9fda4b9443050a603d91b6206935032ff4d907f751240fe1df024d3f4d"
+  },
+  {
+   "name": "blk.38.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "f0441e8bc03aae501998dc6adaa9154b9ee3ed38ef7c8679cc7a96770671f64f"
+  },
+  {
+   "name": "blk.38.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00185394287109375,
+   "source_sha256": "c587db519677f64121b33b3d9df77a8678cb2f931d92a1311551189a2e83e57f"
+  },
+  {
+   "name": "blk.38.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000576019287109375,
+   "source_sha256": "81b63c358e8816bd14a2a52d2ff1fa1b7c2c80284926df21a303a643bd0f671f"
+  },
+  {
+   "name": "blk.38.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009746551513671875,
+   "source_sha256": "4ab4d3eef6b05a13ca9fca2973cf612c6e9f9c296c5eace4aa7e91c7b419ce17"
+  },
+  {
+   "name": "blk.38.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00096893310546875,
+   "source_sha256": "ef7e7e07ebda4b1498f35ad973798f4122056549b51946371cd744e1a82151b5"
+  },
+  {
+   "name": "blk.38.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000484466552734375,
+   "source_sha256": "024bf281fb21ccb7b1d72d9dbf589f4ff9289886cea917a7a6b6e850cbad8c36"
+  },
+  {
+   "name": "blk.38.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00095367431640625,
+   "source_sha256": "2224c10a4af3c630eca9d490805aa3c8cd7bb3a4c68e28b04188c68cce04d805"
+  },
+  {
+   "name": "blk.39.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "c33aaaa70a5d24e6d7a6618a852d113e4a727ab7a6e196c359867308d73e5aad"
+  },
+  {
+   "name": "blk.39.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "4f08fc1383faa86b741262bf3a178ad2714e169307cb26b65ce2969c0668455c"
+  },
+  {
+   "name": "blk.39.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00194549560546875,
+   "source_sha256": "4077c032de65c35c7eb7771bed7df363f91dc0a6c71398e227ff54be35d7623e"
+  },
+  {
+   "name": "blk.39.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048065185546875,
+   "source_sha256": "ce08bcd2f7b3423d74c9232be995f1d499d4526fd429193e953c0c329546070b"
+  },
+  {
+   "name": "blk.39.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0016632080078125,
+   "source_sha256": "5bd09f02c77052926d57fd0726221b9be59388c4a9037e9adf10bbd98fc99329"
+  },
+  {
+   "name": "blk.39.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000667572021484375,
+   "source_sha256": "9f73703165fb9b705495694a20f69f25ffe4b164700a167b39f870a14edbc749"
+  },
+  {
+   "name": "blk.4.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "6b222c3e5860da3432a5e6801453bd6bf3c156f4b5037d50fb6e721592032b9c"
+  },
+  {
+   "name": "blk.4.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "824196f22626b3d9b299137312a6ef0a390d4860c58b767443ec6a9d4b808259"
+  },
+  {
+   "name": "blk.4.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0019378662109375,
+   "source_sha256": "35df67666688b83d7404302d24d9d5e690b8f67e8bbc79f00693f0c8b33a5ca5"
+  },
+  {
+   "name": "blk.4.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0004863739013671875,
+   "source_sha256": "435e82eaf899cee633841a9f6f174e4c7e7ba598eee2fa738eef252fd1fc1277"
+  },
+  {
+   "name": "blk.4.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00185394287109375,
+   "source_sha256": "4e8758223d0c88213102310dfd956d4fc1db4d7c2db72f59c52adce2723c79a8"
+  },
+  {
+   "name": "blk.4.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000865936279296875,
+   "source_sha256": "2ea0d729108c0dab2d910e46e2b6ef1a3ac667c6c286f475365ccb7f827b8c50"
+  },
+  {
+   "name": "blk.4.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048065185546875,
+   "source_sha256": "9b0ac5404cf342d5bc66ba2ef49904b4dacafefb1618c91902923c3e978861ba"
+  },
+  {
+   "name": "blk.4.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000484466552734375,
+   "source_sha256": "80d8c3bf84bacf8477f12b897af23543a99c0ee036724325fb8b84eeb4654624"
+  },
+  {
+   "name": "blk.5.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "bcc274363b874fef9e1e5dea9d4b89e70ed307864636eebc0bd839d7cb2a8cc9"
+  },
+  {
+   "name": "blk.5.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "72423d8df95f081636372559e852ea309519a56d152166b4ef9e828b5f50d17a"
+  },
+  {
+   "name": "blk.5.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001922607421875,
+   "source_sha256": "5f855bbf67cff1d22171da1a6d317874a07e7df315951798f3111c1f56e54501"
+  },
+  {
+   "name": "blk.5.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000415802001953125,
+   "source_sha256": "a7a776e6fb399cdbc16d9d21c2fd76051784099fb4d650a88b37613799f46aa6"
+  },
+  {
+   "name": "blk.5.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0019378662109375,
+   "source_sha256": "cbdb1f8ef7b5eb7be596d8f2e7a186cb94b8b3de39e718a27310b59fe937d7f8"
+  },
+  {
+   "name": "blk.5.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000823974609375,
+   "source_sha256": "06c12a79abd917468d1afc7f7d7b4a659bc9d8f0a3c282c5915e1a4f49f6ebeb"
+  },
+  {
+   "name": "blk.5.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00043392181396484375,
+   "source_sha256": "4a9c8480149c421f623d1e5113c1c003625e69956e0460738db9d13f56989d9e"
+  },
+  {
+   "name": "blk.5.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0004787445068359375,
+   "source_sha256": "244aa046e5b36885c0edf1f2fa4762fd5c0851a60343a6389b2d616aa1eead0a"
+  },
+  {
+   "name": "blk.6.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "85b57c0b857aaf9c5bc8f31ab85e51dce31a6802fc3d4569e814c50d48b1d6f3"
+  },
+  {
+   "name": "blk.6.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "69f14cb0cfc46bf593b6b1df1094e11724e4252f4abf8dc3a0917e9f6571d136"
+  },
+  {
+   "name": "blk.6.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00194549560546875,
+   "source_sha256": "71af9d89f1cef98cdb3f2f7be42746296827903c4d27a53c57436e6d4b64e1a9"
+  },
+  {
+   "name": "blk.6.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000865936279296875,
+   "source_sha256": "77cb0346912e7e92e6e1e1a5a943427013f6943da146476e8551ca44f80194f8"
+  },
+  {
+   "name": "blk.6.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00194549560546875,
+   "source_sha256": "1f0156cfd25fb3f66cddf00c449e21107631ccd262dbf6f397cb831707875bc2"
+  },
+  {
+   "name": "blk.6.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0004825592041015625,
+   "source_sha256": "6ef782b1c40ff2f78ca068eead2b9f6261bdafbf7b49c4a50da74261a7fe3172"
+  },
+  {
+   "name": "blk.6.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000942230224609375,
+   "source_sha256": "e7c550017a2d3f088181115e7c1611efe1006a2a910cb0b9c73130dca5de4d5a"
+  },
+  {
+   "name": "blk.6.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000484466552734375,
+   "source_sha256": "e195b57a69c7062b3affe730346356152f01032a930b6e924019112535ebceaf"
+  },
+  {
+   "name": "blk.7.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "a2eaef48e5b2203fea0f58fa5bac1edb9728cd592644af1c73bd580b68054777"
+  },
+  {
+   "name": "blk.7.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "7f79f15000b30830ce51d67e154d16d23fd630a52f1f586ea258925d1bb0c961"
+  },
+  {
+   "name": "blk.7.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0034332275390625,
+   "source_sha256": "afa033d3a8c30f7f4e5147ef97f2eb595cb40b34388ec5244c6655e8132288f9"
+  },
+  {
+   "name": "blk.7.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0006771087646484375,
+   "source_sha256": "76c4b54f7b1665b43e387caa09ef49fea012ed29694328e0ac6c6a9954d968af"
+  },
+  {
+   "name": "blk.7.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0019378662109375,
+   "source_sha256": "bda98fc2075e16732de285a79cd9fc21e026c3f0ecac39f42a6dec949a66d4cf"
+  },
+  {
+   "name": "blk.7.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0006256103515625,
+   "source_sha256": "dfb04ff096e68ec41316832aa543e379567aa9d9e0581bd27e63d7ac7281cc19"
+  },
+  {
+   "name": "blk.8.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "c0071df2fa4244f846fb7ff485671534168e815444c87a4f0832a3e52cd25948"
+  },
+  {
+   "name": "blk.8.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "b8cb54a07924d02d2b02bcfdc635440249833e6841fca7377c912ba88d7d7bc9"
+  },
+  {
+   "name": "blk.8.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001922607421875,
+   "source_sha256": "0a2616c1a94ae975934bf8deac6a9e515ee0ccbae6c121c855bb90f4328cd9f9"
+  },
+  {
+   "name": "blk.8.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000484466552734375,
+   "source_sha256": "bc9b865c0775d07f97fc528c6481889d3e40bc27fa41f335f9e7933767074676"
+  },
+  {
+   "name": "blk.8.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001941680908203125,
+   "source_sha256": "5e51df942f1a6f5c3559ef640be8075b7362c4945aab8dbfc745d8ed00792dda"
+  },
+  {
+   "name": "blk.8.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000926971435546875,
+   "source_sha256": "527fb33152574d36c5f44f9470cec6c478535cc910ac77fed359b5051190f203"
+  },
+  {
+   "name": "blk.8.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000461578369140625,
+   "source_sha256": "2f27d32a415a9a44ec5902b22abb84f97884b1fd1736153f870d3875752131a4"
+  },
+  {
+   "name": "blk.8.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0004482269287109375,
+   "source_sha256": "0abe9e29e1065e973b6db3bb89405bd62ea49c19fc130db1bcca8910f5a25bb7"
+  },
+  {
+   "name": "blk.9.ffn_gate_inp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "ff9971459b08e34127f8eb9a0020623bc75c158e6196b84938787464c6e79e6b"
+  },
+  {
+   "name": "blk.9.ffn_gate_inp_shexp.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "f7889cdf0df8b31249e9645011ff712476f7a7ee9eb28d2e0bf5e4fc8845f1b0"
+  },
+  {
+   "name": "blk.9.hc_attn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00299072265625,
+   "source_sha256": "741c5c762675bcbaff4a9c7f726bc84ff247c52ad767e8c7c61b1a367315661e"
+  },
+  {
+   "name": "blk.9.hc_attn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000888824462890625,
+   "source_sha256": "360094e592c3d43310d0de01560afc62541cc526b8d8130338f5edbaea741832"
+  },
+  {
+   "name": "blk.9.hc_ffn_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009746551513671875,
+   "source_sha256": "92eefa0f22fd5dbcef5d55bd7aa7c24b0ce1067e737c4a236e3dda6e47171ad1"
+  },
+  {
+   "name": "blk.9.hc_ffn_inject.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000946044921875,
+   "source_sha256": "f1998ed40636082dadc733d2f2c1f153a2610d3dbb17b5e4b424f0c2b27f19bc"
+  },
+  {
+   "name": "blk.9.ssm_beta.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00045108795166015625,
+   "source_sha256": "2f8431ff951c020316afb01d42084418ebb851048ce75f97a01455f2f97ea167"
+  },
+  {
+   "name": "blk.9.ssm_alpha.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00046539306640625,
+   "source_sha256": "9a194a771377b685b7b4c17e8396021751f75c34d1739bad6bcd49538795064d"
+  },
+  {
+   "name": "output_hc_down.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00194549560546875,
+   "source_sha256": "93440745ebc12801e4e2ea471edf9797f59050f2f85b88bfe079020ff9a9a16e"
+  },
+  {
+   "name": "output_hc_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00389862060546875,
+   "source_sha256": "17984d9547fccbd6cc94d74e92fcf550b9b209d06ec15a955d2a7bbd78695037"
+  },
+  {
+   "name": "blk.0.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.015625,
+   "source_sha256": "366b68e4b5436cbbb6dc3c1e648b46210992789e61cb4734e6c231164c24d467"
+  },
+  {
+   "name": "blk.0.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.014434814453125,
+   "source_sha256": "161425042f44590b71ca992d7e895c7bffeb6cc110ca5609ad11573607359f09"
+  },
+  {
+   "name": "blk.1.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "130f13ae1607ef31728a843e38c4f681c852fe0998aa5821506d09c2dd9773c2"
+  },
+  {
+   "name": "blk.1.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.01171875,
+   "source_sha256": "48faafd825ff272abec5700e18942952422f9769eeb1f353ed9fb4c5ac6b7cb6"
+  },
+  {
+   "name": "blk.10.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00726318359375,
+   "source_sha256": "3eab07eaaea420d76200b242d6aeb2ae536584643bd0b7395cf08d168ada901c"
+  },
+  {
+   "name": "blk.10.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0126953125,
+   "source_sha256": "bd2a08415960fdb37c8a0172dc9b51d9b8717fbc512c4aefe790d1a93af5a881"
+  },
+  {
+   "name": "blk.11.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.015625,
+   "source_sha256": "e639f72e2054eaaf801bca140477ad1c0041425353389e65312cfe43a5cce7e7"
+  },
+  {
+   "name": "blk.11.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.005859375,
+   "source_sha256": "df9a3075567999260ea0bd3ffd2c5d014ba9aec5ae0c5b3820347c2540d2f1df"
+  },
+  {
+   "name": "blk.12.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "0bc2e4f40ae7778288b0352206b5ebf4d5c21092a4ad88053c3ef5ee6837aafb"
+  },
+  {
+   "name": "blk.12.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.01171875,
+   "source_sha256": "859603b68fce8a4f07d62fd32043cc1fe74c731a0cb6aeb03870e4b37010a0db"
+  },
+  {
+   "name": "blk.13.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00689697265625,
+   "source_sha256": "68b0916c676827b42355120eebfa18854ca092cc3b50b9536acc518ea46e50e2"
+  },
+  {
+   "name": "blk.13.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0064697265625,
+   "source_sha256": "fc6b9dbc46ef8d167b5dabb3e146f9bca7cac9b1a0046a4102536b1d8ed2135a"
+  },
+  {
+   "name": "blk.14.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "757d8ec22c8bafacb09baa2d2a7fdcccbf5c6caaf6404856d87f5e04e6454fd0"
+  },
+  {
+   "name": "blk.14.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.01171875,
+   "source_sha256": "27e300bd450847cf9ec4e2923fc2edc4fc3eded948ab5cf072415043ed171e3a"
+  },
+  {
+   "name": "blk.15.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.015625,
+   "source_sha256": "2c95de65a456bda4a4f682c7056cf9c844bf887a3f57732b27196893615adb81"
+  },
+  {
+   "name": "blk.15.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "5f7e84ed3da61acfda1f2a86911e32ba111a6f75a41d215610c950ce030f8a52"
+  },
+  {
+   "name": "blk.16.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "902718478a265a0a482793e13a001a471f15483f3aa98144fcb43a4cfb63b987"
+  },
+  {
+   "name": "blk.16.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "3e60d2d29f7abe8cbe8fbf5be1f6278ebb327d5e6df88005348b7d604c93a43b"
+  },
+  {
+   "name": "blk.17.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "5f80dec00b6864e44d4e53ffa6d0560ab33eff30951654576aaac58894f31a8f"
+  },
+  {
+   "name": "blk.17.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0147705078125,
+   "source_sha256": "b0caae733e2c18a707e7732561a96ce97849bd6ce0ba25f64adf0a82bb34f68e"
+  },
+  {
+   "name": "blk.18.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.005859375,
+   "source_sha256": "58bc8e4e688515cf38c8a9139e395b4edca9b09ab559dd993fc9e0961ba11c8d"
+  },
+  {
+   "name": "blk.18.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "eaf60299525668d056c22f5824ac613c3adc8e88d67a45f939e417218110754b"
+  },
+  {
+   "name": "blk.19.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "68538e883627150fd70a46cbce1eecaa678f0c023e2da6a3cb52c1d7f8509147"
+  },
+  {
+   "name": "blk.19.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.015625,
+   "source_sha256": "c7d231265a144d7a4e5e69ff82093d8a8a9559b5bfda991daafbbf4b2f01c8aa"
+  },
+  {
+   "name": "blk.2.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00390625,
+   "source_sha256": "2c6c666e14589fb739e374009885aaf694e8d1d9f75f423591bdbbbd90b2381e"
+  },
+  {
+   "name": "blk.2.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.01171875,
+   "source_sha256": "bd5fb7fc36f3ad8452ebb09e14839483323f2078b3100b0a21e060dfdbb6083f"
+  },
+  {
+   "name": "blk.20.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.005615234375,
+   "source_sha256": "d159ae01943b9bdfd6e2468fb49eabae4278a64c936d6b6d024929c3cd7ff75a"
+  },
+  {
+   "name": "blk.20.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "ebb8e03b370f64e527948c2e9699507d7d26bd0760e31de8f9ce5e18f8365dc3"
+  },
+  {
+   "name": "blk.21.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00390625,
+   "source_sha256": "06da36e17c7abfdee87e262a6b54d98888994aaf4207c6da2a4ef271ef73170b"
+  },
+  {
+   "name": "blk.21.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "6eed14a21c585c8e6d31d3152bf24eaa658c8064e9f0c9724c58106f610c798f"
+  },
+  {
+   "name": "blk.22.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00390625,
+   "source_sha256": "e482b604327e263ad05c24a0f51db04bae3cb0b25d76c927a83209498730f2b1"
+  },
+  {
+   "name": "blk.22.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "adccae1159f1987b20e9a393579522c43452b5286e4ac713093536495556dcd9"
+  },
+  {
+   "name": "blk.23.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.015625,
+   "source_sha256": "48d709724c59cf77b7da02392bed732880484cf49d82f692d94a2ecd749517b9"
+  },
+  {
+   "name": "blk.23.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "a8a7d9115dd7a4b18fd9ba1cb5ab14240f7af3760894e5db675959b32fd536c1"
+  },
+  {
+   "name": "blk.24.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "50319072b0563dea24b93ac665f91bce4a9ee0f48c4f683d9fef7d3f1b362b7b"
+  },
+  {
+   "name": "blk.24.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "7b7795dc8b682fd861c037bd5026cc9f8ac9fea4d6f6acd1726178128fcb4262"
+  },
+  {
+   "name": "blk.25.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00390625,
+   "source_sha256": "9aa0d07acd3d852045971e00d35d9549f116f011509de80a7e85a54d4879c449"
+  },
+  {
+   "name": "blk.25.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0074310302734375,
+   "source_sha256": "3cf1e3eee58d7dd613883af8672b1f4cc535062bdce24ae44855f81dba77de99"
+  },
+  {
+   "name": "blk.26.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "aeab3d9b769d11cb15e4b1c55365bbc398cc8d4bf710cdd9d0eb2bcfc170f3e6"
+  },
+  {
+   "name": "blk.26.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.015625,
+   "source_sha256": "69ff3b84cc35c34670176540cdd4b7776a0aef9de158714ccaaf21f110d5966b"
+  },
+  {
+   "name": "blk.27.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "7e07309f796e447bf036236fe5c039a0559f943d3b356b0531eeb03d9dd5aea0"
+  },
+  {
+   "name": "blk.27.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "445dd119f6cf9bb9659098b6796020fa2dc11f3af462c816dadb8ee43b51afe1"
+  },
+  {
+   "name": "blk.28.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0030517578125,
+   "source_sha256": "56f15a6b14f1211dedcc9ff3df761238c5239e09fc34a5b3eb804c0998b7c1f6"
+  },
+  {
+   "name": "blk.28.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0069580078125,
+   "source_sha256": "f30a8ac159b9e067fb7fb2c3504a3e4e9ce148c1ba7adf801289a3fcecd275e1"
+  },
+  {
+   "name": "blk.29.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "6995e38aaffb0064365d3d2c7892beac9faf70f0a4ea28a80f2766959bcbedaf"
+  },
+  {
+   "name": "blk.29.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0107421875,
+   "source_sha256": "a9efce7bd50a2429ebd2f269aa58908c77a384334731dc004775e2ed8c7c02d4"
+  },
+  {
+   "name": "blk.3.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0072021484375,
+   "source_sha256": "7368d6694fd6988a7b979a42b7b6a2828ddc45ea047422c15dfa1eff34f0650d"
+  },
+  {
+   "name": "blk.3.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.012939453125,
+   "source_sha256": "c413292caa213112739245f6031b1be8f0f5d4b489f55c70c3f9ea9deb097512"
+  },
+  {
+   "name": "blk.30.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00390625,
+   "source_sha256": "4b150c0b7f04eb002612d473b1c8269076384552f5f9f4ee2500a847c94e549e"
+  },
+  {
+   "name": "blk.30.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "c373376d8d55abef90f233fb7d35492a7ec0fcb4abe1d6c3cdc2f070a06f6609"
+  },
+  {
+   "name": "blk.31.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "93b65491e190a4deed5850bf0603b5fb996e5b657b00c4ae4cd0bf761d5f4d23"
+  },
+  {
+   "name": "blk.31.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "833d15aaa440336c8286a716e7414f1f28f514fdb9afeff22d3a5334dba0fba5"
+  },
+  {
+   "name": "blk.32.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.005859375,
+   "source_sha256": "58372142a0448173fc2a6e5cd44ce312710d68d566ce69f7e246c26f4da43392"
+  },
+  {
+   "name": "blk.32.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00634765625,
+   "source_sha256": "de71dc1647323d0f64f90d3881de446eabeb50100ae73df1307e05f67e1648fe"
+  },
+  {
+   "name": "blk.33.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00390625,
+   "source_sha256": "1559c348a6c86f25f7a13f7f04a9447f5e03ea6281ada9fe738e1def0b629881"
+  },
+  {
+   "name": "blk.33.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "f7ecd121724cd37b8b6d095e4387d7866b394669a4f37209d5515b62544f3024"
+  },
+  {
+   "name": "blk.34.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0048980712890625,
+   "source_sha256": "69c8503b62e10d55fdd8c2fb6c0df5f5be6111f066c489848a421d1ba05cc746"
+  },
+  {
+   "name": "blk.34.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "69b7123ba3faba3d006291cc438bc5059a4207eab1be4812c5d348e1c51d21db"
+  },
+  {
+   "name": "blk.35.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "ab75afbe3d324615776292b14c1ee87a37f268d2d42b7437a66cd9ae9d69f127"
+  },
+  {
+   "name": "blk.35.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00933837890625,
+   "source_sha256": "a905d70263b590d0e222b0099d147b542565105e367839bcaa1ff2f78600f780"
+  },
+  {
+   "name": "blk.36.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0074462890625,
+   "source_sha256": "ded3f615abe399be967395603deca22c05aabbd8ac5016915932e3dd0a344918"
+  },
+  {
+   "name": "blk.36.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "d0a34c6e019f9f1eb885dc41f89aa21e6f490c00882309460053b93bcaad1d43"
+  },
+  {
+   "name": "blk.37.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "2f042cbea0d4244b75d3f7a233e328f300537073b65a4e7613fdf2d36cd92515"
+  },
+  {
+   "name": "blk.37.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.01171875,
+   "source_sha256": "71758049c9cb1788fe05dc95169fdf340b561d0131934b2dd7d02faef06e756e"
+  },
+  {
+   "name": "blk.38.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.003936767578125,
+   "source_sha256": "de01b078207797902abcd9a56dde6dbd02ce5e527b4e2cdea9c0edc171877755"
+  },
+  {
+   "name": "blk.38.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0130615234375,
+   "source_sha256": "76ff744c24b030d0bbf0d3297a353c196ab4ad02c2ee6f29a1e513c6d3ed7ef6"
+  },
+  {
+   "name": "blk.39.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.005859375,
+   "source_sha256": "9ea3e0a08802f8e0b63b454bb400fcf03ea366276316edb39e3dd4390e0e56eb"
+  },
+  {
+   "name": "blk.39.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0130615234375,
+   "source_sha256": "2cd22e3be0522fb6fa2c1595cc9e9da79555744778e826cab833d4d8ab915d49"
+  },
+  {
+   "name": "blk.4.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0076141357421875,
+   "source_sha256": "e1440f271a1ece400719a4f7d32988b7f49353a730e415e4a29aa2e7c3dab0b7"
+  },
+  {
+   "name": "blk.4.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.01171875,
+   "source_sha256": "6f17c77a410b122945573ac00d0ec1c5f2b9bbd73f721622167b5a282bc6cb99"
+  },
+  {
+   "name": "blk.5.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.005859375,
+   "source_sha256": "8eb743639a436383a4658cca824cf153dbc1bcfbb0e8c846ca3864e641518485"
+  },
+  {
+   "name": "blk.5.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "82d5b29e3f76c6edbeff095185198d5a2038b3acfff6c3457f509cb02f536510"
+  },
+  {
+   "name": "blk.6.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.01171875,
+   "source_sha256": "181a674800cbd850f0048b7b54a73f7e18cd5473d8f4fe01312722b5885a85c9"
+  },
+  {
+   "name": "blk.6.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "446767817436378f7c505b8bf59f53d735e0e1d9233b62992309e6d13ad9cd2b"
+  },
+  {
+   "name": "blk.7.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.01171875,
+   "source_sha256": "eb9205999652db0abb911836c2077ce72a67f5ea9a48da12583711b47f7c9398"
+  },
+  {
+   "name": "blk.7.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "79dcd9c564ffb5e6fe9c5e43eb028dbf64e1d6cb1ebd34e9337f99e53e6209c8"
+  },
+  {
+   "name": "blk.8.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "e33c94d3245b7e94ed5ef4f2f5bd202b3e383fb4d3045f2fe6ea99e1cda38d2e"
+  },
+  {
+   "name": "blk.8.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00739288330078125,
+   "source_sha256": "37602b2d568bc37f246f829bf966745af4f377edcf23324b642f420d166ae1be"
+  },
+  {
+   "name": "blk.9.hc_attn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "52fb8f3b9e4e09efc2b5c8e8437c314139561280d74991415803b1c60e174e3c"
+  },
+  {
+   "name": "blk.9.hc_ffn_up.weight",
+   "shard": "trunk40-abliterated-UD-IQ4_XS.gguf",
+   "src_type": "Q6_K",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0118408203125,
+   "source_sha256": "71ba073f5fc3fccd5e50cfb044d330467bb60dd939e102cd958ea5d2277ed948"
+  }
+ ]
+}
