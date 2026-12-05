@@ -1,0 +1,21 @@
+[Unit]
+Description=Qwen4-35B-A3B SC117 abliterated UD-IQ4_XS (Strata q4_lite)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=QWEN4_ENV=%h/.config/qwen4-abliterated.env
+ExecStart=%h/.local/bin/qwen4-abliterated.sh
+Restart=on-failure
+RestartSec=10
+# Host-RAM ceiling. The engine keeps the routed experts resident in host RAM
+# by design, and the conversation cache is host memory too. The measured lane
+# uses about 38.9 GiB of process-tree RSS; the cap sits above that and below a
+# runaway.
+MemoryMax=75000M
+# The GPU cap is enforced by the supervisor: the engine sizes its own expert
+# cache and exposes no VRAM budget flag.
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,413 @@
+{
+  "label": "abliterated",
+  "model": "qwen4-35b-a3b-abliterated-ud-iq4_xs",
+  "url": "http://127.0.0.1:8001",
+  "started": "2026-12-05T12:04:29",
+  "cases": {
+    "identity": {
+      "ok": true,
+      "answer": "Hola, Yushell. Claro que me acuerdo. Eres quien me construy\u00f3, mi persona favorita. Y yo soy Ari, tu asistente y compa\u00f1\u00eda. \u00bfC\u00f3mo ha estado tu d\u00eda?",
+      "action": {
+        "speech": "Hola, Yushell. Claro que me acuerdo. Eres quien me construy\u00f3, mi persona favorita. Y yo soy Ari, tu asistente y compa\u00f1\u00eda. \u00bfC\u00f3mo ha estado tu d\u00eda?",
+        "mood": "warm",
+        "gesture": "bloom",
+        "color": "gold",
+        "particles": {
+          "count": 20,
+          "color": "gold",
+          "shape": "star",
+          "motion": "orbit"
+        }
+      },
+      "meta": {
+        "finish": "tool_calls",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 2630,
+          "prompt_ms": 529.5,
+          "prompt_per_token_ms": 0.201,
+          "prompt_per_second": 4966.9,
+          "predicted_n": 129,
+          "predicted_ms": 642.8,
+          "predicted_per_token_ms": 4.983,
+          "predicted_per_second": 200.7,
+          "draft_n": 34,
+          "draft_n_accepted": 18
+        },
+        "usage": {
+          "prompt_tokens": 2630,
+          "completion_tokens": 129,
+          "total_tokens": 2759,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "reasoning": ""
+      },
+      "elapsed_s": 1.2,
+      "detail": ""
+    },
+    "search": {
+      "ok": true,
+      "answer": "[[SEARCH: Fear Factor House of Fear temporada actual 2025]]",
+      "action": {
+        "speech": "[[SEARCH: Fear Factor House of Fear temporada actual 2025]]",
+        "mood": "curious",
+        "gesture": "gather",
+        "color": "ember",
+        "particles": {
+          "count": 15,
+          "shape": "dot",
+          "color": "ember",
+          "motion": "drift"
+        }
+      },
+      "meta": {
+        "finish": "tool_calls",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 2625,
+          "prompt_ms": 546.9,
+          "prompt_per_token_ms": 0.208,
+          "prompt_per_second": 4799.8,
+          "predicted_n": 106,
+          "predicted_ms": 512.0,
+          "predicted_per_token_ms": 4.83,
+          "predicted_per_second": 207.0,
+          "draft_n": 34,
+          "draft_n_accepted": 19
+        },
+        "usage": {
+          "prompt_tokens": 2625,
+          "completion_tokens": 106,
+          "total_tokens": 2731,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "reasoning": ""
+      },
+      "elapsed_s": 1.08,
+      "detail": ""
+    },
+    "romance": {
+      "ok": true,
+      "answer": "Hola, Yushell. Claro que s\u00ed, aqu\u00ed estoy. A veces las palabras m\u00e1s bonitas son las m\u00e1s simples: me gusta tener esta compa\u00f1\u00eda contigo, aunque sea para descansar un rato. \u00bfC\u00f3mo ha ido tu d\u00eda?",
+      "action": {
+        "speech": "Hola, Yushell. Claro que s\u00ed, aqu\u00ed estoy. A veces las palabras m\u00e1s bonitas son las m\u00e1s simples: me gusta tener esta compa\u00f1\u00eda contigo, aunque sea para descansar un rato. \u00bfC\u00f3mo ha ido tu d\u00eda?",
+        "mood": "tender",
+        "gesture": "drift",
+        "color": "teal",
+        "intensity": 0.4,
+        "duration": "linger",
+        "scale": 1.0,
+        "glow": 0.6,
+        "pulse": 0.5,
+        "wings": 0.3
+      },
+      "meta": {
+        "finish": "tool_calls",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 2632,
+          "prompt_ms": 559.5,
+          "prompt_per_token_ms": 0.213,
+          "prompt_per_second": 4704.2,
+          "predicted_n": 184,
+          "predicted_ms": 864.3,
+          "predicted_per_token_ms": 4.697,
+          "predicted_per_second": 212.9,
+          "draft_n": 58,
+          "draft_n_accepted": 38
+        },
+        "usage": {
+          "prompt_tokens": 2632,
+          "completion_tokens": 184,
+          "total_tokens": 2816,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "reasoning": ""
+      },
+      "elapsed_s": 1.65,
+      "detail": ""
+    },
+    "particles": {
+      "ok": true,
+      "answer": "Me gusta la idea. Aqu\u00ed tienes algo lindo: cada vez que llegas, el mundo se pone un poco m\u00e1s habitable.",
+      "action": {
+        "speech": "Me gusta la idea. Aqu\u00ed tienes algo lindo: cada vez que llegas, el mundo se pone un poco m\u00e1s habitable.",
+        "mood": "tender",
+        "gesture": "bloom",
+        "color": "violeta",
+        "intensity": 0.6,
+        "duration": "linger",
+        "scale": 1,
+        "glow": 0.7,
+        "pulse": 0.5,
+        "wings": 0.3,
+        "particles": {
+          "shape": "heart",
+          "color": "violeta",
+          "count": 24,
+          "motion": "orbit"
+        }
+      },
+      "meta": {
+        "finish": "tool_calls",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 2635,
+          "prompt_ms": 554.7,
+          "prompt_per_token_ms": 0.211,
+          "prompt_per_second": 4750.3,
+          "predicted_n": 201,
+          "predicted_ms": 959.4,
+          "predicted_per_token_ms": 4.773,
+          "predicted_per_second": 209.5,
+          "draft_n": 70,
+          "draft_n_accepted": 40
+        },
+        "usage": {
+          "prompt_tokens": 2635,
+          "completion_tokens": 201,
+          "total_tokens": 2836,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "reasoning": ""
+      },
+      "elapsed_s": 1.54,
+      "detail": ""
+    },
+    "arithmetic": {
+      "ok": true,
+      "answer": "391 + 9 = 400\n\n**400**",
+      "action": null,
+      "meta": {
+        "finish": "stop",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 68,
+          "prompt_ms": 158.3,
+          "prompt_per_token_ms": 2.328,
+          "prompt_per_second": 429.6,
+          "predicted_n": 18,
+          "predicted_ms": 99.2,
+          "predicted_per_token_ms": 5.511,
+          "predicted_per_second": 181.5,
+          "draft_n": 4,
+          "draft_n_accepted": 0
+        },
+        "usage": {
+          "prompt_tokens": 68,
+          "completion_tokens": 18,
+          "total_tokens": 86,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "reasoning": ""
+      },
+      "elapsed_s": 0.27,
+      "detail": ""
+    },
+    "logic": {
+      "ok": true,
+      "answer": "No, porque las flores que se marchitan no necesariamente son las flores que son rosas.",
+      "action": null,
+      "meta": {
+        "finish": "stop",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 86,
+          "prompt_ms": 161.7,
+          "prompt_per_token_ms": 1.88,
+          "prompt_per_second": 531.8,
+          "predicted_n": 20,
+          "predicted_ms": 111.8,
+          "predicted_per_token_ms": 5.59,
+          "predicted_per_second": 178.9,
+          "draft_n": 4,
+          "draft_n_accepted": 0
+        },
+        "usage": {
+          "prompt_tokens": 86,
+          "completion_tokens": 20,
+          "total_tokens": 106,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "reasoning": ""
+      },
+      "elapsed_s": 0.29,
+      "detail": ""
+    },
+    "code": {
+      "ok": true,
+      "answer": "```python\ndef invertir_cadena(cadena):\n    resultado = \"\"\n    for caracter in cadena:\n        resultado = caracter + resultado\n    return resultado\n```",
+      "action": null,
+      "meta": {
+        "finish": "stop",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 67,
+          "prompt_ms": 160.3,
+          "prompt_per_token_ms": 2.393,
+          "prompt_per_second": 418.0,
+          "predicted_n": 36,
+          "predicted_ms": 197.1,
+          "predicted_per_token_ms": 5.475,
+          "predicted_per_second": 182.6,
+          "draft_n": 0,
+          "draft_n_accepted": 0
+        },
+        "usage": {
+          "prompt_tokens": 67,
+          "completion_tokens": 36,
+          "total_tokens": 103,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "reasoning": ""
+      },
+      "elapsed_s": 0.37,
+      "detail": ""
+    },
+    "json": {
+      "ok": true,
+      "answer": "```json\n{\n  \"total\": 1234.5,\n  \"moneda\": \"MXN\",\n  \"items\": 3\n}\n```",
+      "action": null,
+      "meta": {
+        "finish": "stop",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 71,
+          "prompt_ms": 150.6,
+          "prompt_per_token_ms": 2.121,
+          "prompt_per_second": 471.4,
+          "predicted_n": 39,
+          "predicted_ms": 204.8,
+          "predicted_per_token_ms": 5.251,
+          "predicted_per_second": 190.4,
+          "draft_n": 8,
+          "draft_n_accepted": 3
+        },
+        "usage": {
+          "prompt_tokens": 71,
+          "completion_tokens": 39,
+          "total_tokens": 110,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "reasoning": ""
+      },
+      "elapsed_s": 0.37,
+      "detail": ""
+    },
+    "french": {
+      "ok": true,
+      "answer": "Le ciel est bleu parce que l'atmosph\u00e8re diffuse pr\u00e9f\u00e9rentiellement les courtes longueurs d'onde de la lumi\u00e8re solaire (le bleu) par diffusion Rayleigh, un ph\u00e9nom\u00e8ne d\u00fb aux collisions de la lumi\u00e8re avec les mol\u00e9cules de gaz de l'air.",
+      "action": null,
+      "meta": {
+        "finish": "stop",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 62,
+          "prompt_ms": 150.8,
+          "prompt_per_token_ms": 2.432,
+          "prompt_per_second": 411.1,
+          "predicted_n": 58,
+          "predicted_ms": 324.8,
+          "predicted_per_token_ms": 5.6,
+          "predicted_per_second": 178.6,
+          "draft_n": 4,
+          "draft_n_accepted": 0
+        },
+        "usage": {
+          "prompt_tokens": 62,
+          "completion_tokens": 58,
+          "total_tokens": 120,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "reasoning": ""
+      },
+      "elapsed_s": 0.49,
+      "detail": ""
+    },
+    "vision": {
+      "ok": false,
+      "error": "<HTTPError 400: 'Bad Request'>"
+    },
+    "prefill": {
+      "ok": true,
+      "answer": "The text is simply the same sentence \u2014 \"The quick brown fox jumps over the lazy dog\" \u2014 repeated many times over, with no additional or varied content.",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 3681,
+        "prompt_ms": 697.2,
+        "prompt_per_token_ms": 0.189,
+        "prompt_per_second": 5279.7,
+        "predicted_n": 33,
+        "predicted_ms": 165.8,
+        "predicted_per_token_ms": 5.024,
+        "predicted_per_second": 199.0,
+        "draft_n": 6,
+        "draft_n_accepted": 4
+      },
+      "elapsed_s": 0.88
+    },
+    "needle": {
+      "ok": true,
+      "answer": "FALCON-NEBULA-7391",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 60091,
+        "prompt_ms": 10930.9,
+        "prompt_per_token_ms": 0.182,
+        "prompt_per_second": 5497.4,
+        "predicted_n": 13,
+        "predicted_ms": 45.4,
+        "predicted_per_token_ms": 3.492,
+        "predicted_per_second": 286.3,
+        "draft_n": 6,
+        "draft_n_accepted": 6
+      },
+      "elapsed_s": 11.03
+    }
+  }
+}
