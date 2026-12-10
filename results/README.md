@@ -6,7 +6,9 @@
 | `abliterated-battery.json` | raw 12-case functional battery on the Qwen4 SC117 abliterated arm, before the vision fix | app-style harness, not shipped in this repo |
 | `3.8-sc117-battery.json` | the same battery on the Qwen3.8 SC117 arm | app-style harness, not shipped in this repo |
 | `quality-battery.md` | the comparison table built from the two JSON files | see the JSON files and the commands above |
-| `vision-recheck.md` | the post-fix contract output, including OCR and prefill | `python3 scripts/contract.py --url <lane> --ctx 524288` |
+| `vision-recheck.md` | the post-fix contract output, including OCR and prefill | `python3 scripts/contract.py --url <lane> --ctx 1048576` |
 | `needle.md` | the post-fix 60K depth needle | `python3 scripts/needle.py --url <lane>` |
+| `needle-1m.json` | the three-depth needle ladder at 31,939, 635,094 and 1,012,493 tokens | `python3 scripts/target-needle.py --url <lane> --target-tokens <N> --depth <frac>` |
+| `tuning.md` | the four-arm tuning table, the verdicts and the 1M adoption record | same probes as `bench.sh` plus a six-short-conversation cache scenario, three runs per arm |
 
 The benchmark summary is the recorded llmapibenchmark output. The contract and needle files were re-run against the served lane at publish time, so they are the current numbers for the same hardware and config. The battery JSONs record the custom model id the lane reported before the final model-name switch; the config in this repo serves the stock id `qwen4-35b-a3b-ud-iq4_xs`.

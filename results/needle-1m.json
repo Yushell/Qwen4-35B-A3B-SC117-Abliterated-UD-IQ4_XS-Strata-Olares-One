@@ -1,0 +1,38 @@
+{
+ "32000": {
+  "wall_s": 4.8,
+  "content": "SEVEN-MAGENTA-42",
+  "reasoning_chars": 0,
+  "prompt_tokens": 31939,
+  "prompt_ms": 4692.4,
+  "prefill_tok_s": 6807.0,
+  "decode_tok_s": 266.3,
+  "finish": "stop",
+  "code_expected": "SEVEN-MAGENTA-42",
+  "code_found": true
+ },
+ "600000": {
+  "wall_s": 158.3,
+  "content": "NINE-COBALT-77",
+  "reasoning_chars": 0,
+  "prompt_tokens": 635094,
+  "prompt_ms": 157933.9,
+  "prefill_tok_s": 4021.0,
+  "decode_tok_s": 198.2,
+  "finish": "stop",
+  "code_expected": "NINE-COBALT-77",
+  "code_found": true
+ },
+ "950000": {
+  "wall_s": 326.4,
+  "content": "FOUR-AMBER-19",
+  "reasoning_chars": 0,
+  "prompt_tokens": 1012493,
+  "prompt_ms": 325855.9,
+  "prefill_tok_s": 3107.0,
+  "decode_tok_s": 153.3,
+  "finish": "stop",
+  "code_expected": "FOUR-AMBER-19",
+  "code_found": true
+ }
+}
