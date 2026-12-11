@@ -1,0 +1,21 @@
+{
+ "target_tokens": 1000000,
+ "prompt_tokens": 1001729,
+ "depth": 0.97,
+ "passphrase": "EIGHT-ONYX-31",
+ "found": true,
+ "wall_s": 315.4,
+ "timings": {
+  "cache_n": 20430,
+  "prompt_n": 981299,
+  "prompt_ms": 314800.3,
+  "prompt_per_token_ms": 0.321,
+  "prompt_per_second": 3117.2,
+  "predicted_n": 9,
+  "predicted_ms": 73.4,
+  "predicted_per_token_ms": 8.156,
+  "predicted_per_second": 122.6,
+  "draft_n": 10,
+  "draft_n_accepted": 4
+ }
+}
