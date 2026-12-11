@@ -32,7 +32,7 @@ The full attribution list is at the end of this README.
 | Decode at depth, DFlash2 | **198.2 t/s** at 635,094 tokens, **153.3 t/s** at 1,012,493 |
 | Prefill at depth | **6,807 t/s** at 31,939 tokens, **4,021 t/s** at 635,094, **3,107 t/s** at 1,012,493 |
 | Prefill, 3.7K to 60K (0.1.74) | **5,279.7 t/s** on 3,681 tokens, **5,563.9 t/s** on 60,068 |
-| Long context | needles **exact at 31,939, 635,094 and 1,012,493 tokens**; the 1M probe read 1,012,493 of a 1,048,576 window in 326 s |
+| Long context | needles **exact at 31,939, 635,094, 1,001,729 and 1,012,493 tokens**; the deepest run puts the code at **97 % depth**, 30,000 tokens from the end of the prompt |
 | Tool calls | OpenAI `tool_calls` exact (`get_weather` on the contract, `respond` on the app-style battery) |
 | Vision | OCR exact **`BLUE-FALCON-42`** with `vision.min_tokens: 1024` and `max_tokens: 1024` |
 | Quality checks | 12-case app-style battery: **11/12 recorded** (the pre-fix vision config failed), **12/12 after the vision fix**; the Qwen3.8 SC117 arm was **11/12** (arithmetic 398) |
@@ -174,7 +174,7 @@ Three flags in the config were chosen by measurement, not by the engine's defaul
 
 ## What is not measured here
 
-- The 1M window at 100 % depth. The deepest probe reads 1,012,493 tokens with the passphrase at 85 %. A code planted in the last thousand tokens is untested.
+- The 1M window at 100 % depth. The deepest probes read 1,001,729 tokens with the passphrase at 97 % (30,000 tokens from the end, 315 s) and 1,012,493 tokens at 85 %. A code planted in the last thousand tokens is untested.
 - The house real-work capability gate.
 - Long-run agent traffic. The cache eviction pattern is measured on a six-short-conversation probe, not over a day of sessions.
 - A broad image battery. Vision is checked with one OCR image.
