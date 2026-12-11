@@ -6,7 +6,8 @@
 | `abliterated-battery.json` | raw 12-case functional battery on the Qwen4 SC117 abliterated arm, before the vision fix | app-style harness, not shipped in this repo |
 | `3.8-sc117-battery.json` | the same battery on the Qwen3.8 SC117 arm | app-style harness, not shipped in this repo |
 | `quality-battery.md` | the comparison table built from the two JSON files | see the JSON files and the commands above |
-| `vision-recheck.md` | the post-fix contract output, including OCR and prefill | `python3 scripts/contract.py --url <lane> --ctx 1048576` |
+| `vision-recheck.md` | (removed) the 524,288-window contract transcript; it lives in git history at v1.0.0 | n/a |
+| `contract-1m.md` | the current contract and 60K needle at the 1,048,576 window, all checks pass | `LANE_URL=<lane> ./scripts/verify.sh` |
 | `needle.md` | the post-fix 60K depth needle | `python3 scripts/needle.py --url <lane>` |
 | `needle-1m.json` | the three-depth needle ladder at 31,939, 635,094 and 1,012,493 tokens | `python3 scripts/target-needle.py --url <lane> --target-tokens <N> --depth <frac>` |
 | `tuning.md` | the four-arm tuning table, the verdicts and the 1M adoption record | same probes as `bench.sh` plus a six-short-conversation cache scenario, three runs per arm |

@@ -1,6 +1,6 @@
 #!/bin/bash
 # qwen4-abliterated.sh: supervised launcher for the Qwen4-35B-A3B SC117
-# abliterated UD-IQ4_XS lane on Strata 0.1.74 q4_lite.
+# abliterated UD-IQ4_XS lane on Strata 0.1.77 q4_lite (control 0.1.78).
 #
 # Responsibilities beyond a bare ExecStart:
 #   1. Fail the unit if the model did not load the way the lane needs it:
@@ -39,7 +39,7 @@ mkdir -p "$STATE_DIR"
 LOG="$STATE_DIR/server.log"
 GUARD_LOG="$STATE_DIR/supervisor.log"
 
-CONTROL_DIR="$STRATA_ROOT/control/0.1.74"
+CONTROL_DIR="$STRATA_ROOT/control/0.1.78"
 PY="$CONTROL_DIR/python/bin/python3.12"
 
 if [ ! -x "$PY" ]; then

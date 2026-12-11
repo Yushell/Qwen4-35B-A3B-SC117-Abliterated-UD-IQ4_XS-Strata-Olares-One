@@ -9,7 +9,7 @@ set -eu
 
 DATA="${STRATA_DATA:-/var/lib/strata-data}"
 ROOT="${STRATA_ROOT:-/opt/strata/components}"
-CTL="$ROOT/control/0.1.74"
+CTL="$ROOT/control/0.1.78"
 PY="$CTL/python/bin/python3.12"
 
 ABL="$DATA/models/qwen4-35b-a3b-abliterated"
