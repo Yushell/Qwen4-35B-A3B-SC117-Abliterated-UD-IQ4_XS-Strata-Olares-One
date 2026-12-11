@@ -3,7 +3,7 @@
 
 Usage:
   python3 contract.py --url http://127.0.0.1:8001
-  python3 contract.py --url http://127.0.0.1:8001 --model qwen4-35b-a3b-ud-iq4_xs --ctx 524288
+  python3 contract.py --url http://127.0.0.1:8001 --model qwen4-35b-a3b-ud-iq4_xs --ctx 1048576
 
 Runs served id and context, a 3.7K-token prefill and decode, one chat
 generation, one forced tool call and one vision OCR read. The model id is
