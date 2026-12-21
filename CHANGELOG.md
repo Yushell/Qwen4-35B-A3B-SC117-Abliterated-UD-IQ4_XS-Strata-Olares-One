@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.2.0 · 2026-12-21
+
+- Engine and Control moved from Strata 0.1.77 / 0.1.78 to **Strata 0.1.89** (Strata 0.2.37, Control 0.1.89); config `cwd` and `vision.exe` updated, unit supervisor and build script point at `control/0.1.89`.
+- Update probes on 0.1.89: greedy math **561.1 t/s** (was 524.7), 300-word essay **482.4 t/s** (was 440.7), tool call **327.7 t/s** (was 308.6), 34,125-token cold prefill **7,525 t/s** and decode **303.5 t/s**, draft acceptance **78.9%**, contract ALL_PASS. Effective spec window 8 to 17; VRAM free 933 MiB.
+- **`--prefill 8192` adopted from the 2026-12-21 tuning window.** The same 32,469-token cold prompt went from 4,188 ms / 7,752 t/s at 4096 to 3,727 ms / 8,712 t/s at 8192 (+12.4%). `--prefill 16384` boots but is no faster. Caveat: chunk rounding can change long-prompt outputs slightly; short probes stayed byte-identical, depth facts exact, contract ALL_PASS. Control still defaults to 4096; this recipe opts in.
+- **`--conversation-cache-rewind-keep 4096` adopted.** An 81K-token, 3-turn probe whose client strips reasoning went from 2 parks and a 265.6 ms / 0.31 s returning turn to 0 parks and 40.1 ms / 0.09 s, with the same 81,069 tokens reused.
+- Config no longer pins `--conversation-cache-mib`; Control sizes it automatically (19,456 MiB on the 24 GB / 91 GiB reference box). Updated measured footprint: 22,928 MiB engine VRAM, 23,182 MiB whole GPU, 925 MiB free, 44.4 GiB process-tree RSS.
+- Tested and not adopted: BF16-selector DFlash2 pack (no gain on UD-IQ4_XS: essay 481.8 vs 484.0, tool 326.3 vs 329.5, acceptance 78.3% vs 78.6%, +174 MiB VRAM; `strata drafting fetch` also fails its own pin on 0.1.89 because the packer adds `cfg causal 1`, upstream issue #10718), `--prefill 16384`, `--pool-workers 15` and `23`, `--aux-cpus auto`, `--conversation-cache-park-gain 512`.
+- New record: `results/2026-12-21-improvement-window.md`.
+
 ## v1.1.0 · 2026-12-10
 
 - Engine moved from Strata 0.1.74 to **0.1.77** and control to 0.1.78.

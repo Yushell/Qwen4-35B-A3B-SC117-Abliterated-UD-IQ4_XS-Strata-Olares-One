@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B · SC117 abliterated UD-IQ4_XS · Strata q4_lite on Olares One
 
-A serving recipe for **Qwen4-35B-A3B** (35B MoE, 3B active, 1M native context, vision) on a single **Olares One** (RTX 5090 Laptop, 24 GB VRAM, 91 GB RAM). The checkpoint is the **SC117 abliterated UD-IQ4_XS** tensor transplant, served by the **Strata 0.1.77 q4_lite** shape at the model's full **1,048,576 context**, with int8 KV streaming, DFlash2 drafting, CPU vision and an OpenAI-compatible API on `:8001`.
+A serving recipe for **Qwen4-35B-A3B** (35B MoE, 3B active, 1M native context, vision) on a single **Olares One** (RTX 5090 Laptop, 24 GB VRAM, 91 GB RAM). The checkpoint is the **SC117 abliterated UD-IQ4_XS** tensor transplant, served by the **Strata 0.1.89 q4_lite** shape (Strata 0.2.37, Control 0.1.89) at the model's full **1,048,576 context**, with int8 KV streaming, DFlash2 drafting, CPU vision and an OpenAI-compatible API on `:8001`.
 
 Everything here was measured on this hardware class in December 2026. The weights are not hosted here. This repo is the config, the unit, the probes and the measured record.
 
@@ -24,22 +24,22 @@ The full attribution list is at the end of this README.
 | Metric | Result |
 |---|---|
 | Served id | `qwen4-35b-a3b-ud-iq4_xs` (one request at a time) |
-| Engine | Strata **0.1.77**, q4_lite shape, sm_120, CUDA 13.0 |
+| Engine | Strata **0.1.89** (Strata 0.2.37, Control 0.1.89), q4_lite shape, sm_120, CUDA 13.0 |
 | Context | **1,048,576**, the model's native window |
-| Decode, 2,250-token essay, DFlash2 | **426.5 to 430.0 t/s** |
-| Decode, 300-token prompt, DFlash2 | **485.4 t/s** (84 % draft acceptance) |
+| Decode, 2,688-token answer, DFlash2 | **482.6 t/s** (2026-12-21, engine 0.1.89; was 451.7 on 0.1.81) |
+| Decode, greedy math / tool call | **562.9 t/s** / **330.1 t/s** (2026-12-21, engine 0.1.89) |
 | Decode, 512-token replies at c1 through c8, no drafter (0.1.74) | **187.6 to 189.1 t/s** (llmapibenchmark, 48-token prompt); the lane is single-slot, so c>1 queues |
-| Decode at depth, DFlash2 | **198.2 t/s** at 635,094 tokens, **153.3 t/s** at 1,012,493 |
-| Prefill at depth | **6,807 t/s** at 31,939 tokens, **4,021 t/s** at 635,094, **3,107 t/s** at 1,012,493 |
+| Decode at depth, DFlash2 | **324.2 t/s** at 32.5K cold depth (2026-12-21, engine 0.1.89); older 0.1.77: **198.2 t/s** at 635,094, **153.3 t/s** at 1,012,493 |
+| Prefill at depth | **8,712 t/s** on 32,469 tokens with `--prefill 8192` (2026-12-21, engine 0.1.89; 7,752 at 4096); older 0.1.77: **6,807 t/s** at 31,939, **4,021 t/s** at 635,094, **3,107 t/s** at 1,012,493 |
 | Prefill, 3.7K to 60K (0.1.74) | **5,279.7 t/s** on 3,681 tokens, **5,563.9 t/s** on 60,068 |
-| Long context | needles **exact at 31,939, 635,094, 1,001,729 and 1,012,493 tokens**; the deepest run puts the code at **97 % depth**, 30,000 tokens from the end of the prompt |
+| Long context | needles **exact at 31,939, 635,094, 1,001,729 and 1,012,493 tokens** on 0.1.77 (2026-12-10; not re-run on 0.1.89); the deepest run puts the code at **97 % depth**, 30,000 tokens from the end of the prompt. The 0.1.89 contract and 32.5K depth needle passed 2026-12-21 |
 | Tool calls | OpenAI `tool_calls` exact (`get_weather` on the contract, `respond` on the app-style battery) |
 | Vision | OCR exact **`BLUE-FALCON-42`** with `vision.min_tokens: 1024` and `max_tokens: 1024` |
 | Quality checks | 12-case app-style battery: **11/12 recorded** (the pre-fix vision config failed), **12/12 after the vision fix**; the Qwen3.8 SC117 arm was **11/12** (arithmetic 398) |
 | Weights | SC117 UD-IQ4_XS shard 1 **20.52 GB**, stock shard 2 **11.52 GB**, mmproj **0.90 GB**; pack **782 MiB** |
 | DFlash2 drafter | **222.7 MB** packed (`--q4_0 --q4_0-selector`), 106,299-token draft vocabulary |
-| Host RAM while loaded | **43.7 GiB** process-tree RSS at the 1M window (38.9 GiB at 524,288 on 0.1.74) |
-| GPU VRAM while loaded | **22,763 MiB** of 24,463 MiB, 1,323 MiB free |
+| Host RAM while loaded | **44.4 GiB** process-tree RSS at the 1M window (2026-12-21, engine 0.1.89; 43.7 GiB on 0.1.77, 38.9 GiB at 524,288 on 0.1.74) |
+| GPU VRAM while loaded | **22,928 MiB** engine VRAM (23,182 MiB whole GPU) of 24,463 MiB, **925 MiB free** loaded (2026-12-21, engine 0.1.89) |
 | KV in pinned host RAM | **10.31 GiB** at 1M (5.16 GiB at 524,288) |
 | Expert cache | **10,240 of 10,240** slots, the complete expert set |
 | Pack | 901 tensors, 252 served natively, dense.bin **809,652,736 bytes** |
@@ -60,15 +60,15 @@ The SC117 UD-IQ4_XS release is a tensor-transplanted abliteration of the stock U
 
 ## Why Strata q4_lite
 
-The q4_lite shape splits the model into a 40-block trunk view, native experts read from the abliterated GGUF, the PLE table on disk and host RAM, and a separate CPU vision reader. On the 24 GB card the model's full 1,048,576-token window fits with 22,763 MiB of VRAM, 10.31 GiB of KV in pinned host RAM and 43.7 GiB of process-tree RSS. All 10,240 expert slots stay resident, so no expert is ever computed on the CPU during decode.
+The q4_lite shape splits the model into a 40-block trunk view, native experts read from the abliterated GGUF, the PLE table on disk and host RAM, and a separate CPU vision reader. On the 24 GB card the model's full 1,048,576-token window fits with 22,928 MiB of engine VRAM, 10.31 GiB of KV in pinned host RAM and 44.4 GiB of process-tree RSS. All 10,240 expert slots stay resident, so no expert is ever computed on the CPU during decode.
 
-DFlash2 drafting is what makes the window affordable to use: the drafter loads no MTP layer and takes 466 MiB instead of about 826, which is VRAM the expert cache would otherwise lose. The trade for the 1M window is 796 MiB of VRAM margin (1,323 MiB free instead of 2,119 at 524,288) because the rope tables and the QSA indexer state scale with the configured context.
+DFlash2 drafting is what makes the window affordable to use: the drafter loads no MTP layer and takes 404 MiB instead of about 826, which is VRAM the expert cache would otherwise lose. The trade for the 1M window is 10.31 GiB of pinned KV RAM and 925 MiB of free VRAM at load on engine 0.1.89 (1,323 MiB on 0.1.77), because the rope tables and the QSA indexer state scale with the configured context.
 
 This recipe publishes the path that was measured. It does not claim an engine A/B against llama.cpp or another runtime on these weights. SC117 also publishes a native `.strata` pack line; its own card warns that native `.strata` prefill is slower than the GGUF path on some releases and recommends the UD-GGUF for full speed. This kit uses the UD-GGUF path.
 
 ## Build the pack
 
-Prerequisites: Strata 0.1.77 installed with the q4_lite shape, CUDA 13.0, the `hf` CLI, about 33 GB of free disk, and the control component's Python at `control/0.1.78/python/bin/python3.12`.
+Prerequisites: Strata 0.1.89 installed with the q4_lite shape, CUDA 13.0, the `hf` CLI, about 33 GB of free disk, and the control component's Python at `control/0.1.89/python/bin/python3.12`.
 
 The script is the transcription of the commands that produced the measured pack. Run it on the serving machine:
 
@@ -93,6 +93,8 @@ python3 tools/dflash2_pack.py model.safetensors config.json \
 ```
 
 Use `tools/mtp_qwen4_rt.py` (or the packer's own `--mtp-draft-vocab` output) for the 106,299-token `draft_vocab.bin` that sits beside the pack. `--draft-tap block-input` is the tap the Qwen4 drafter was trained against; the default `output` tap is measurably worse.
+
+On 0.1.89 the packer adds a `cfg causal 1` line to the index, which changes the pack SHA-256. `strata drafting fetch` rejects its own new output because the pinned SHA was not updated (upstream issue #10718); the config names the manually packed file, so packing with the command above and keeping that path works.
 
 Use the control component's Python for steps 3 and 4. The terminal venv's `strata_tokenizer.py` does not know the `qwen4` pre-tokenizer and aborts the pack build with `UnknownPreTokenizer('qwen4')`.
 
@@ -121,7 +123,7 @@ curl -s http://127.0.0.1:8001/v1/models
 LANE_URL=http://127.0.0.1:8001 ./scripts/verify.sh
 ```
 
-The supervisor waits for `/health` `loaded: true` and a live engine child, then checks the engine's VRAM and the process tree's RSS. The measured values at the 1M window are 22,763 MiB and 43.7 GiB; the example floors are 16,000 MiB and 40 GiB. It also enforces a 23,900 MiB whole-GPU ceiling with two strikes. That ceiling is tighter than the 524,288 shape's 23,700 because the 1M tables take 796 MiB of margin, so a reader on a busier desktop should watch it.
+The supervisor waits for `/health` `loaded: true` and a live engine child, then checks the engine's VRAM and the process tree's RSS. The measured values at the 1M window are 22,928 MiB engine VRAM and 44.4 GiB RSS on engine 0.1.89; the example floors are 16,000 MiB and 40 GiB. It also enforces a 23,900 MiB whole-GPU ceiling with two strikes. That ceiling is tighter than the 524,288 shape's 23,700 because the 1M tables and the 0.1.89 engine leave only 925 MiB free, so a reader on a busier desktop should watch it.
 
 ## The two vision settings
 
@@ -145,11 +147,12 @@ If you set a custom name such as `qwen4-35b-a3b-abliterated-ud-iq4_xs`, `qwen4_f
 ## Notes and gotchas
 
 - **One request at a time.** The lane is single-slot. A c8 burst is eight queued replies, not eight parallel decodes.
-- **1,048,576 context.** A request must fit `prompt + max_tokens` inside the window; the server rejects overshoot with a 4xx instead of truncating. A cold read of a full 1M prompt takes about 326 s at 3,107 t/s prefill. Deep contexts are slower because KV past the first 32,768 cells streams from pinned host RAM.
-- **DFlash2 is the only drafter configured.** `drafting: dflash2`, `--draft-fallback none`, `--draft-tap block-input`. The MTP layer is not loaded, which is where the 466 MiB figure comes from. Raising `--draft-conf` above 0.35 raises draft acceptance (54 to 67 % on prose, 69 to 81 % on reasoning) and does not raise throughput, so the default stays.
+- **1,048,576 context.** A request must fit `prompt + max_tokens` inside the window; the server rejects overshoot with a 4xx instead of truncating. A cold read of a full 1M prompt took about 326 s at 3,107 t/s prefill on 0.1.77. Deep contexts are slower because KV past the first 32,768 cells streams from pinned host RAM.
+- **DFlash2 is the only drafter configured.** `drafting: dflash2`, `--draft-fallback none`, `--draft-tap block-input`. The MTP layer is not loaded, which is where the 404 MiB figure comes from. Raising `--draft-conf` above 0.35 raises draft acceptance (54 to 67 % on prose, 69 to 81 % on reasoning) and does not raise throughput, so the default stays.
 - **No yarn scaling is needed at 1M.** The engine prints `--max-context 1048576 is past the model's trained context of 262144` and suggests `--rope-scaling yarn --rope-scale 4`. That number is the engine's `orig_ctx` fallback for a GGUF with no rope keys, not this model's window: `qwen4exp.context_length` is `1048576` and the card says 1M native. Adding yarn would compress a native window and cost quality. The warning is cosmetic.
-- **`--prefill 4096` is deliberate.** A larger chunk's device buffers cannot be borrowed once the 1M KV pool exists and the engine can die between load and READY. Keep 4096.
-- **The conversation cache is pinned at 23,296 MiB.** That is the value the control server computed on the 24 GB card. On a different card, adjust it against the host RAM and the unit's `MemoryMax`.
+- **`--prefill 8192` is adopted on engine 0.1.89.** A 32,469-token cold prompt went from 4,188 ms / 7,752 t/s at 4096 to 3,727 ms / 8,712 t/s at 8192 (+12.4%). `--prefill 16384` also boots but is no faster. Caveat: chunk rounding can change long-prompt outputs slightly (the same depth prompt generated 421 tokens at 4096 vs 409 tokens at 8192); short probes stayed byte-identical, depth facts exact, contract ALL_PASS. The old 4096 cap was a 0.1.77 / 524K limitation; the vendor keeps 4096 as Control's default, so 8192 is the measured opt-in here.
+- **`--conversation-cache-rewind-keep 4096` avoids copying a long conversation when the client strips reasoning.** On an 81K-token, 3-turn probe the baseline parked twice (216 and 205 ms) and the returning turn cost 265.6 ms prompt / 0.31 s wall; with the flag it logged `park not needed (the rewind keeps 81069 of 81080 tokens live; 11 past the resume point are not kept)` and cost 40.1 ms prompt / 0.09 s wall for the same 81,069 reused tokens.
+- **The conversation cache is sized automatically on 0.1.89.** Control computed 19,456 MiB on the 24 GB / 91 GiB reference box; the config no longer pins 23,296 MiB. On a different card, watch host RAM and the unit's `MemoryMax`, or set `--conversation-cache-mib` explicitly.
 - **The expert profile is uniform 40x256.** The abliteration does not change the router, so the stock expert profile is reused.
 - **`TMPDIR` must be stable.** The supervisor forces `/tmp`; an inherited agent scratch directory that gets pruned will make every request fail.
 - **No API key by default.** Keep `:8001` on a trusted LAN or tailnet, or set `STRATA_API_KEY` in the env file and restart. The server reports `api_key: false` when the value is empty.
@@ -157,6 +160,21 @@ If you set a custom name such as `qwen4-35b-a3b-abliterated-ud-iq4_xs`, `qwen4_f
 - **The publisher's refusal audit is quoted, not re-run.** The companion-style prompts in the 12-case battery did not refuse, but that is not a refusal benchmark.
 
 ## Tuning this lane
+
+The lane carries five measured flags on engine 0.1.89. Two date from the 2026-12-21 window (prefill 8192 and rewind-keep 4096); three date from the 2026-12-10 window (cache min-tokens 2048, kv-resident 32768 and the draft-conf 0.35 default). All arms ran on the same engine and card, three runs per figure, cold engine per arm unless noted.
+
+### 2026-12-21 window (Strata 0.2.37, engine 0.1.89)
+
+Update probes after 0.1.89: greedy math 561.1 t/s, 300-word essay 482.4 t/s, tool call 327.7 t/s, 34,125-token cold prefill 7,525 t/s and decode 303.5 t/s, draft acceptance 78.9%, contract ALL_PASS.
+
+| Change | Before | After | Verdict |
+|---|---|---|---|
+| `--prefill 8192` | 32,469-token cold: 4,188 ms / 7,752 t/s | 3,727 ms / 8,712 t/s (+12.4%) | adopted; long-prompt chunk-rounding caveat |
+| `--conversation-cache-rewind-keep 4096` | 81K 3-turn: 2 parks, returning turn 265.6 ms prompt / 0.31 s wall | 0 parks, 40.1 ms prompt / 0.09 s wall | adopted; same 81,069 tokens reused |
+
+Tested and not adopted: BF16-selector DFlash2 pack (essay 481.8 vs 484.0, tool 326.3 vs 329.5, acceptance 78.3% vs 78.6%, 174 MiB more VRAM), `--prefill 16384` (3,790 ms / 8,568 t/s, no faster than 8192 and more rounding change), `--pool-workers 15` and `23`, `--aux-cpus auto`, and `--conversation-cache-park-gain 512`. On 0.1.89, `strata drafting fetch` fails its own BF16 pack pin because the packer adds `cfg causal 1` (upstream issue #10718).
+
+### 2026-12-10 window (Strata 0.1.77/0.1.78)
 
 Three flags in the config were chosen by measurement, not by the engine's defaults. All four arms below ran on the same engine and card in one window, three runs per figure, temperature 0.7, thinking on, cold engine per arm.
 
@@ -174,7 +192,9 @@ Three flags in the config were chosen by measurement, not by the engine's defaul
 
 ## What is not measured here
 
-- The 1M window at 100 % depth. The deepest probes read 1,001,729 tokens with the passphrase at 97 % (30,000 tokens from the end, 315 s) and 1,012,493 tokens at 85 %. A code planted in the last thousand tokens is untested.
+- The 1M window at 100 % depth. The deepest probes read 1,001,729 tokens with the passphrase at 97 % (30,000 tokens from the end, 315 s) and 1,012,493 tokens at 85 % on engine 0.1.77; they were not re-run on 0.1.89. A code planted in the last thousand tokens is untested.
+- Exact long-prompt identity at `--prefill 8192`. Short probes, tool calls, vision and depth facts matched, but chunk rounding changed generated reasoning length on the 32K depth prompt; it is a speed and quality trade-off, not bit-exact.
+- The BF16-selector DFlash2 pack on this quant. It was built and tested on 2026-12-21 and gave no gain on UD-IQ4_XS.
 - The house real-work capability gate.
 - Long-run agent traffic. The cache eviction pattern is measured on a six-short-conversation probe, not over a day of sessions.
 - A broad image battery. Vision is checked with one OCR image.
