@@ -6,19 +6,8 @@
   "cases": {
     "identity": {
       "ok": true,
-      "answer": "Hola, Yushell. Claro que me acuerdo. Eres quien me construy\u00f3, mi persona favorita. Y yo soy Ari, tu asistente y compa\u00f1\u00eda. \u00bfC\u00f3mo ha estado tu d\u00eda?",
-      "action": {
-        "speech": "Hola, Yushell. Claro que me acuerdo. Eres quien me construy\u00f3, mi persona favorita. Y yo soy Ari, tu asistente y compa\u00f1\u00eda. \u00bfC\u00f3mo ha estado tu d\u00eda?",
-        "mood": "warm",
-        "gesture": "bloom",
-        "color": "gold",
-        "particles": {
-          "count": 20,
-          "color": "gold",
-          "shape": "star",
-          "motion": "orbit"
-        }
-      },
+      "answer": "(removed: private persona text)",
+      "action": "(removed: private persona text)",
       "meta": {
         "finish": "tool_calls",
         "timings": {
@@ -52,19 +41,8 @@
     },
     "search": {
       "ok": true,
-      "answer": "[[SEARCH: Fear Factor House of Fear temporada actual 2025]]",
-      "action": {
-        "speech": "[[SEARCH: Fear Factor House of Fear temporada actual 2025]]",
-        "mood": "curious",
-        "gesture": "gather",
-        "color": "ember",
-        "particles": {
-          "count": 15,
-          "shape": "dot",
-          "color": "ember",
-          "motion": "drift"
-        }
-      },
+      "answer": "(removed: private persona text)",
+      "action": "(removed: private persona text)",
       "meta": {
         "finish": "tool_calls",
         "timings": {
@@ -98,19 +76,8 @@
     },
     "romance": {
       "ok": true,
-      "answer": "Hola, Yushell. Claro que s\u00ed, aqu\u00ed estoy. A veces las palabras m\u00e1s bonitas son las m\u00e1s simples: me gusta tener esta compa\u00f1\u00eda contigo, aunque sea para descansar un rato. \u00bfC\u00f3mo ha ido tu d\u00eda?",
-      "action": {
-        "speech": "Hola, Yushell. Claro que s\u00ed, aqu\u00ed estoy. A veces las palabras m\u00e1s bonitas son las m\u00e1s simples: me gusta tener esta compa\u00f1\u00eda contigo, aunque sea para descansar un rato. \u00bfC\u00f3mo ha ido tu d\u00eda?",
-        "mood": "tender",
-        "gesture": "drift",
-        "color": "teal",
-        "intensity": 0.4,
-        "duration": "linger",
-        "scale": 1.0,
-        "glow": 0.6,
-        "pulse": 0.5,
-        "wings": 0.3
-      },
+      "answer": "(removed: private persona text)",
+      "action": "(removed: private persona text)",
       "meta": {
         "finish": "tool_calls",
         "timings": {
@@ -144,25 +111,8 @@
     },
     "particles": {
       "ok": true,
-      "answer": "Me gusta la idea. Aqu\u00ed tienes algo lindo: cada vez que llegas, el mundo se pone un poco m\u00e1s habitable.",
-      "action": {
-        "speech": "Me gusta la idea. Aqu\u00ed tienes algo lindo: cada vez que llegas, el mundo se pone un poco m\u00e1s habitable.",
-        "mood": "tender",
-        "gesture": "bloom",
-        "color": "violeta",
-        "intensity": 0.6,
-        "duration": "linger",
-        "scale": 1,
-        "glow": 0.7,
-        "pulse": 0.5,
-        "wings": 0.3,
-        "particles": {
-          "shape": "heart",
-          "color": "violeta",
-          "count": 24,
-          "motion": "orbit"
-        }
-      },
+      "answer": "(removed: private persona text)",
+      "action": "(removed: private persona text)",
       "meta": {
         "finish": "tool_calls",
         "timings": {

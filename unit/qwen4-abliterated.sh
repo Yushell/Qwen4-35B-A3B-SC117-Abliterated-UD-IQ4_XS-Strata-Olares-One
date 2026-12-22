@@ -11,6 +11,7 @@
 #      also drives the display) exceeds VRAM_CAP_MIB twice in a row.
 #   3. Keep the system temp dir. Long-lived servers must not inherit an agent
 #      scratch TMPDIR that gets pruned.
+#   4. Stop the server before the engine, so that sessions reach the SSD tier.
 #
 # The engine and vision reader are children of serve/server.py, so every check
 # walks the process tree. Measuring the Python wrapper alone would pass garbage.
@@ -29,6 +30,7 @@ VRAM_CAP_MIB="${VRAM_CAP_MIB:-23700}"
 VRAM_FLOOR_MIB="${VRAM_FLOOR_MIB:-14000}"
 RSS_FLOOR_GIB="${RSS_FLOOR_GIB:-32}"
 READY_TIMEOUT_S="${READY_TIMEOUT_S:-900}"
+STOP_TIMEOUT_S="${STOP_TIMEOUT_S:-45}"
 
 if [ -n "${STRATA_API_KEY:-}" ] && [ "$STRATA_API_KEY" != "none" ]; then
     export STRATA_API_KEY
@@ -81,12 +83,28 @@ cd "$CONTROL_DIR" || exit 1
 "$PY" -u serve/server.py --engine strata --config "$CONFIG" --host 0.0.0.0 --port "$PORT" >> "$LOG" 2>&1 &
 SERVER_PID=$!
 
+# Stop order matters with --conversation-spill-persist. The server has to get
+# the signal first: it tells the engine to finish, and the engine then writes
+# the sessions the SSD tier lacks. An engine that is signalled directly exits
+# at once and those sessions are lost. Leftovers are killed after the wait.
 cleanup() {
-    for p in $(engine_pids); do kill "$p" 2>/dev/null; done
+    trap - TERM INT EXIT
+    local children p
+    children=$(engine_pids)
     kill "$SERVER_PID" 2>/dev/null
+    for _ in $(seq 1 "$STOP_TIMEOUT_S"); do
+        kill -0 "$SERVER_PID" 2>/dev/null || break
+        sleep 1
+    done
+    for p in "$SERVER_PID" $children; do kill -9 "$p" 2>/dev/null; done
     wait "$SERVER_PID" 2>/dev/null
+    echo "$(date -Is) server stopped" >> "$GUARD_LOG"
 }
-trap cleanup TERM INT EXIT
+trap 'cleanup; exit 0' TERM INT
+trap cleanup EXIT
+
+# A plain sleep would hold a stop signal back until it ends; wait does not.
+nap() { sleep "$1" & wait $!; }
 
 ready=0
 for _ in $(seq 1 $(( READY_TIMEOUT_S / 2 )) ); do
@@ -99,19 +117,19 @@ for _ in $(seq 1 $(( READY_TIMEOUT_S / 2 )) ); do
         ready=1
         break
     fi
-    sleep 2
+    nap 2
 done
 if [ "$ready" != "1" ]; then
     echo "$(date -Is) FAIL: server never reported loaded in ${READY_TIMEOUT_S}s" >> "$GUARD_LOG"
     exit 1
 fi
 
-sleep 10
+nap 10
 evram=0
 for _ in $(seq 1 12); do
     evram=$(engine_vram_mib)
     [ "$evram" -gt 0 ] && break
-    sleep 5
+    nap 5
 done
 vram_src="engine"
 if [ "$evram" -le 0 ]; then
@@ -142,7 +160,7 @@ while kill -0 "$SERVER_PID" 2>/dev/null; do
     else
         strikes=0
     fi
-    sleep 5
+    nap 5
 done
 
 echo "$(date -Is) server exited, supervisor exiting" >> "$GUARD_LOG"

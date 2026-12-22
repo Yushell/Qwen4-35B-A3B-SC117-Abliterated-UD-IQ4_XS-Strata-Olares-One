@@ -3,7 +3,9 @@
 Reference box: Olares One, RTX 5090 Laptop 24 GB, 91 GiB RAM. Lane: `qwen4-35b-a3b-ud-iq4_xs`,
 Strata 0.2.37, Control 0.1.89, Qwen4 engine 0.1.89, SC117 abliterated UD-IQ4_XS pack, 1,048,576
 context, DFlash2 `q4_0-selq4.pack`, int8 KV, `--kv-resident 32768`, `--conversation-cache-min-tokens 2048`.
-Window: 2026-12-21 17:28 to 17:45 CST, lane idle.
+
+Every speed below was measured at temperature 0. At normal temperatures this configuration was slower than the engine
+before it; `2026-12-21-sampled-window.md` has the correction.
 
 ## Adopted
 
@@ -34,11 +36,4 @@ effective spec window 17.
 - Probe medians (3 runs, temp 0): math 562.9 t/s, essay 482.6 t/s, JSON 421.7 t/s, tool 330.1 t/s; text hashes identical to baseline.
 - 32,469-token cold depth: prefill 3,727 ms / 8,712 t/s, decode 324.2 t/s, marker 7731 and blue cabinet exact.
 - Contract: served id, context 1,048,576, prefill/decode, chat READY, tool get_weather Paris, vision OCR `BLUE-FALCON-42` all pass.
-- Final `/metrics`: engine 0.1.89, prefill_cap 8192, vram_free 925 MiB, conversation_cache_mib 19,456 auto, min_tokens 2048, spec 17, 10,240 expert slots; live idle.
-
-## Rollback
-
-Pre-window config backup on the reference box:
-`strata-qwen4-abliterated-1m.json.bak-20261221-pre-window`. Copy it back and run
-`llm start qwen4-35b-a3b`. The BF16 candidate pack sits outside the live data directory in
-`~/qwen4-bf16-drafter-20261221/`.
+- Final `/metrics`: engine 0.1.89, prefill_cap 8192, vram_free 925 MiB, conversation_cache_mib 19,456 auto, min_tokens 2048, spec 17, 10,240 expert slots.

@@ -26,20 +26,21 @@ The full attribution list is at the end of this README.
 | Served id | `qwen4-35b-a3b-ud-iq4_xs` (one request at a time) |
 | Engine | Strata **0.1.89** (Strata 0.2.37, Control 0.1.89), q4_lite shape, sm_120, CUDA 13.0 |
 | Context | **1,048,576**, the model's native window |
-| Decode, 2,688-token answer, DFlash2 | **482.6 t/s** (2026-12-21, engine 0.1.89; was 451.7 on 0.1.81) |
-| Decode, greedy math / tool call | **562.9 t/s** / **330.1 t/s** (2026-12-21, engine 0.1.89) |
+| Decode at normal temperatures, DFlash2 | **247 t/s** on a technical explanation, **304 t/s** on code, **267 to 271 t/s** inside a 177,726-token session (server default sampling, fixed seeds, `scripts/sampled-probe.py`) |
+| Decode at temperature 0, DFlash2 | **471.5 t/s** on a 2,688-token answer, **550.2 t/s** on math, **518.5 t/s** on JSON, **342.6 t/s** on a tool call |
 | Decode, 512-token replies at c1 through c8, no drafter (0.1.74) | **187.6 to 189.1 t/s** (llmapibenchmark, 48-token prompt); the lane is single-slot, so c>1 queues |
-| Decode at depth, DFlash2 | **324.2 t/s** at 32.5K cold depth (2026-12-21, engine 0.1.89); older 0.1.77: **198.2 t/s** at 635,094, **153.3 t/s** at 1,012,493 |
-| Prefill at depth | **8,712 t/s** on 32,469 tokens with `--prefill 8192` (2026-12-21, engine 0.1.89; 7,752 at 4096); older 0.1.77: **6,807 t/s** at 31,939, **4,021 t/s** at 635,094, **3,107 t/s** at 1,012,493 |
-| Prefill, 3.7K to 60K (0.1.74) | **5,279.7 t/s** on 3,681 tokens, **5,563.9 t/s** on 60,068 |
-| Long context | needles **exact at 31,939, 635,094, 1,001,729 and 1,012,493 tokens** on 0.1.77 (2026-12-10; not re-run on 0.1.89); the deepest run puts the code at **97 % depth**, 30,000 tokens from the end of the prompt. The 0.1.89 contract and 32.5K depth needle passed 2026-12-21 |
+| Decode at depth, temperature 0 | **303.6 t/s** at 32.5K cold depth, **292.1 t/s** at 60K; older 0.1.77: **198.2 t/s** at 635,094, **153.3 t/s** at 1,012,493 |
+| Prefill at depth | **8,719 t/s** on 32,469 tokens, **8,674 t/s** on 60,068, **8,206 t/s** on 177,726 (21.7 s); older 0.1.77: **6,807 t/s** at 31,939, **4,021 t/s** at 635,094, **3,107 t/s** at 1,012,493 |
+| Prefill, short prompts | **6,886 t/s** on 3,658 tokens (5,279.7 on 0.1.74) |
+| Session after a restart | a 177,726-token session resumes in **1.9 s** instead of a 21.7 s re-read, after a clean stop and after a killed server |
+| Long context | needles **exact at 31,939, 635,094, 1,001,729 and 1,012,493 tokens** on 0.1.77 (2026-12-10; not re-run on 0.1.89); the deepest run puts the code at **97 % depth**, 30,000 tokens from the end of the prompt. The contract, the 60K needle and the 32.5K depth probe pass on this config |
 | Tool calls | OpenAI `tool_calls` exact (`get_weather` on the contract, `respond` on the app-style battery) |
 | Vision | OCR exact **`BLUE-FALCON-42`** with `vision.min_tokens: 1024` and `max_tokens: 1024` |
-| Quality checks | 12-case app-style battery: **11/12 recorded** (the pre-fix vision config failed), **12/12 after the vision fix**; the Qwen3.8 SC117 arm was **11/12** (arithmetic 398) |
+| Quality checks | 12-case app-style battery: **11/12 recorded** (the pre-fix vision config failed), **12/12 after the vision fix**; the Qwen3.8 SC117 arm was **11/12** (arithmetic 398). A private 61-case harness: core **33/36**, deep **21/22**, agentic **2/3** |
 | Weights | SC117 UD-IQ4_XS shard 1 **20.52 GB**, stock shard 2 **11.52 GB**, mmproj **0.90 GB**; pack **782 MiB** |
 | DFlash2 drafter | **222.7 MB** packed (`--q4_0 --q4_0-selector`), 106,299-token draft vocabulary |
-| Host RAM while loaded | **44.4 GiB** process-tree RSS at the 1M window (2026-12-21, engine 0.1.89; 43.7 GiB on 0.1.77, 38.9 GiB at 524,288 on 0.1.74) |
-| GPU VRAM while loaded | **22,928 MiB** engine VRAM (23,182 MiB whole GPU) of 24,463 MiB, **925 MiB free** loaded (2026-12-21, engine 0.1.89) |
+| Host RAM while loaded | **46.5 GiB** process-tree RSS with saved sessions in RAM (44.4 GiB on a fresh start of v1.2.0; 38.9 GiB at 524,288 on 0.1.74) |
+| GPU VRAM while loaded | **22,596 MiB** engine VRAM (22,829 MiB whole GPU) of 24,463 MiB, **1,204 MiB free** at load; 1,026 MiB free after a deep session |
 | KV in pinned host RAM | **10.31 GiB** at 1M (5.16 GiB at 524,288) |
 | Expert cache | **10,240 of 10,240** slots, the complete expert set |
 | Pack | 901 tensors, 252 served natively, dense.bin **809,652,736 bytes** |
@@ -60,9 +61,9 @@ The SC117 UD-IQ4_XS release is a tensor-transplanted abliteration of the stock U
 
 ## Why Strata q4_lite
 
-The q4_lite shape splits the model into a 40-block trunk view, native experts read from the abliterated GGUF, the PLE table on disk and host RAM, and a separate CPU vision reader. On the 24 GB card the model's full 1,048,576-token window fits with 22,928 MiB of engine VRAM, 10.31 GiB of KV in pinned host RAM and 44.4 GiB of process-tree RSS. All 10,240 expert slots stay resident, so no expert is ever computed on the CPU during decode.
+The q4_lite shape splits the model into a 40-block trunk view, native experts read from the abliterated GGUF, the PLE table on disk and host RAM, and a separate CPU vision reader. On the 24 GB card the model's full 1,048,576-token window fits with 22,596 MiB of engine VRAM, 10.31 GiB of KV in pinned host RAM and about 45 GiB of process-tree RSS. All 10,240 expert slots stay resident, so no expert is ever computed on the CPU during decode.
 
-DFlash2 drafting is what makes the window affordable to use: the drafter loads no MTP layer and takes 404 MiB instead of about 826, which is VRAM the expert cache would otherwise lose. The trade for the 1M window is 10.31 GiB of pinned KV RAM and 925 MiB of free VRAM at load on engine 0.1.89 (1,323 MiB on 0.1.77), because the rope tables and the QSA indexer state scale with the configured context.
+DFlash2 drafting is what makes the window affordable to use: the drafter loads no MTP layer and takes 404 MiB instead of about 826, which is VRAM the expert cache would otherwise lose. The trade for the 1M window is 10.31 GiB of pinned KV RAM and 1,204 MiB of free VRAM at load (1,323 MiB on 0.1.77), because the rope tables and the QSA indexer state scale with the configured context.
 
 This recipe publishes the path that was measured. It does not claim an engine A/B against llama.cpp or another runtime on these weights. SC117 also publishes a native `.strata` pack line; its own card warns that native `.strata` prefill is slower than the GGUF path on some releases and recommends the UD-GGUF for full speed. This kit uses the UD-GGUF path.
 
@@ -103,7 +104,7 @@ The pack directory ends up with `dense.bin`, `index.txt`, `native_experts.txt`, 
 ## Serve it
 
 1. Put the config at `/opt/strata/qwen4-abliterated-1m.json` (`config/strata-qwen4-abliterated-1m.json`) and adjust the paths to your install root. The reference box uses `~/.local/share/strata/components` and `~/Strata-data`. Create `/opt/strata/logs` or change the config's `log` to a writable path.
-2. Build the DFlash2 drafter pack if you want drafting (the config names it); the command is the last step of **Build the pack** below. It yields a 222.7 MB pack. Without the drafter, drop the `--draft*` flags and the `drafting` key: the lane still serves the 1M window, at roughly half the decode rate.
+2. Build the DFlash2 drafter pack if you want drafting (the config names it); the command is the last step of **Build the pack** above. It yields a 222.7 MB pack. Without the drafter, drop the `--draft*` flags and the `drafting` key: the lane still serves the 1M window, at roughly half the decode rate.
 3. Copy the environment example to `~/.config/qwen4-abliterated.env` and adjust `STRATA_ROOT`, `CONFIG`, `PORT`, the VRAM and RSS floors.
 4. Install the unit and supervisor:
 
@@ -111,11 +112,12 @@ The pack directory ends up with `dense.bin`, `index.txt`, `native_experts.txt`, 
 install -m 755 unit/qwen4-abliterated.sh ~/.local/bin/qwen4-abliterated.sh
 install -m 644 unit/qwen4-abliterated.service ~/.config/systemd/user/qwen4-abliterated.service
 systemctl --user daemon-reload
-systemctl --user start qwen4-abliterated
-journalctl --user -u qwen4-abliterated -f
+systemctl --user enable --now qwen4-abliterated
+loginctl enable-linger "$USER"     # start at boot, without a login
+tail -f ~/.local/state/qwen4-abliterated/supervisor.log
 ```
 
-4. Gate it:
+5. Gate it. The OCR check needs Pillow (`pip install pillow`):
 
 ```bash
 curl -s http://127.0.0.1:8001/health
@@ -123,7 +125,19 @@ curl -s http://127.0.0.1:8001/v1/models
 LANE_URL=http://127.0.0.1:8001 ./scripts/verify.sh
 ```
 
-The supervisor waits for `/health` `loaded: true` and a live engine child, then checks the engine's VRAM and the process tree's RSS. The measured values at the 1M window are 22,928 MiB engine VRAM and 44.4 GiB RSS on engine 0.1.89; the example floors are 16,000 MiB and 40 GiB. It also enforces a 23,900 MiB whole-GPU ceiling with two strikes. That ceiling is tighter than the 524,288 shape's 23,700 because the 1M tables and the 0.1.89 engine leave only 925 MiB free, so a reader on a busier desktop should watch it.
+The supervisor waits for `/health` `loaded: true` and a live engine child, then checks the engine's VRAM and the process tree's RSS. The measured values at the 1M window are 22,596 MiB engine VRAM and about 45 GiB RSS; the example floors are 16,000 MiB and 40 GiB. It also enforces a 23,900 MiB whole-GPU ceiling with two strikes. That ceiling is tighter than the 524,288 shape's 23,700 because the 1M tables leave only 1,204 MiB free, so a reader on a busier desktop should watch it.
+
+The unit restarts the lane after any exit, with a back-off from 10 seconds to 5 minutes. `systemctl --user stop qwen4-abliterated` keeps it down until the next boot; `disable` keeps it down for good.
+
+## Sessions that survive a restart
+
+`--conversation-spill-persist` keeps saved conversations on disk, so a restart does not cost a long session its prompt. A 177,726-token session came back in 1.9 s after a clean stop and after a killed server, with the same answer. Reading it again takes 21.7 s.
+
+- **The saved files contain the conversations.** They are stored in `conversation-spill` under the data folder (`/var/lib/strata-data`), up to `--conversation-spill-mib` (128 GiB here). Give that folder mode 700, or drop the flag if nothing may stay on disk.
+- **`--conversation-spill-idle-s 900`** saves a session after 15 idle minutes. The default is 20 seconds. A deep session is about 14 KB per token, so the default would rewrite gigabytes at every pause.
+- **The stop order matters.** The engine writes unsaved sessions only when the server is stopped first and tells it to finish. The unit (`KillMode=mixed`) and the supervisor do that. With systemd's default, the engine gets the signal at the same moment and those sessions are lost.
+- **The saved set belongs to one model and one set of engine settings.** Changing either starts it empty.
+- **`--conversation-cache-slots 16`** (default 4) keeps more sessions in RAM. The RAM budget stays the same. With 4 slots, about 300 side requests pushed a 329K-token session out of both tiers, and its next turn took 64 s to read.
 
 ## The two vision settings
 
@@ -147,6 +161,7 @@ If you set a custom name such as `qwen4-35b-a3b-abliterated-ud-iq4_xs`, `qwen4_f
 ## Notes and gotchas
 
 - **One request at a time.** The lane is single-slot. A c8 burst is eight queued replies, not eight parallel decodes.
+- **Measure with the sampling your clients use.** Strata 0.2.37 turns `STRATA_VHEAD_BITPLANE` on by default on large Blackwell cards. It is a cheaper form of the output head, and every request above temperature 0 then runs the full head as well. On the explanation prompt that cost 10 % (224.0 against 246.7 t/s) while most temperature 0 probes went up, so v1.2.0 shipped with it on. This config turns it off. Requests at temperature 0 then move by prompt: 635.8 to 478.3 t/s on one essay, 421.7 to 518.5 on JSON, the others within 7 %.
 - **1,048,576 context.** A request must fit `prompt + max_tokens` inside the window; the server rejects overshoot with a 4xx instead of truncating. A cold read of a full 1M prompt took about 326 s at 3,107 t/s prefill on 0.1.77. Deep contexts are slower because KV past the first 32,768 cells streams from pinned host RAM.
 - **DFlash2 is the only drafter configured.** `drafting: dflash2`, `--draft-fallback none`, `--draft-tap block-input`. The MTP layer is not loaded, which is where the 404 MiB figure comes from. Raising `--draft-conf` above 0.35 raises draft acceptance (54 to 67 % on prose, 69 to 81 % on reasoning) and does not raise throughput, so the default stays.
 - **No yarn scaling is needed at 1M.** The engine prints `--max-context 1048576 is past the model's trained context of 262144` and suggests `--rope-scaling yarn --rope-scale 4`. That number is the engine's `orig_ctx` fallback for a GGUF with no rope keys, not this model's window: `qwen4exp.context_length` is `1048576` and the card says 1M native. Adding yarn would compress a native window and cost quality. The warning is cosmetic.
@@ -161,9 +176,33 @@ If you set a custom name such as `qwen4-35b-a3b-abliterated-ud-iq4_xs`, `qwen4_f
 
 ## Tuning this lane
 
-The lane carries five measured flags on engine 0.1.89. Two date from the 2026-12-21 window (prefill 8192 and rewind-keep 4096); three date from the 2026-12-10 window (cache min-tokens 2048, kv-resident 32768 and the draft-conf 0.35 default). All arms ran on the same engine and card, three runs per figure, cold engine per arm unless noted.
+The tuning flags and switches in the config come from three measured windows on the same card. The newest comes first.
 
-### 2026-12-21 window (Strata 0.2.37, engine 0.1.89)
+### 2026-12-21 sampled window (engine 0.1.89, v1.3.0)
+
+Server default sampling and fixed seeds, one engine start per arm. The v1.3.0 config wrote the same text as v1.2.0 on all 13 requests, so the difference is speed only. Every arm and request is in `results/sampled-window.json`.
+
+| Probe | v1.2.0 config | v1.3.0 config | Change |
+|---|---|---|---|
+| Explanation, 4 x 1,000 tokens | 224.0 t/s | 247.1 t/s | +10 % |
+| Code, 2 x 1,000 tokens | 279.8 t/s | 304.9 t/s | +9 % |
+| Chat with a 5K-token system prompt, temperature 0.7 | 232.8 t/s | 254.5 t/s | +9 % |
+| 177,726-token session, 3 x 900 tokens | 232.5 t/s | 271.0 t/s | +17 % |
+| Cold read of 177,726 tokens | 23.4 s | 21.7 s | -7 % |
+| VRAM free at load | 925 MiB | 1,204 MiB | +279 MiB |
+
+On short prompts this mostly undoes the slowdown of the new default: engine 0.1.83 with its own config read 246.1 t/s on the explanation prompt in the same window.
+
+| Adopted | What it does |
+|---|---|
+| `STRATA_VHEAD_BITPLANE=0` | 7.89 to 7.17 ms per verify window on the explanation prompt, 280 MiB of VRAM back |
+| `STRATA_SELECT_LONG=1`, `STRATA_TOPK_MULTI=1`, `STRATA_SCORES_DX=1` | exact selection kernels, about 8 % faster decode at 178K depth, no effect on short prompts |
+| `STRATA_SELECT_F16_EXACT=2` | exact, the 178K cold read is 7 % faster, no change at 32K |
+| the four conversation flags | see **Sessions that survive a restart** |
+
+Tested and not adopted: `STRATA_HC_SOA128` with `STRATA_GDN_PIPE_T8` (within noise), the BF16-selector DFlash2 pack again on sampled requests (same tokens per window), `--draft-conf 0.2 --spec 8` (more tokens per window but slower: 239.9 against 246.7 t/s, 238.4 against 251.0 at depth), `--kv-resident 65536` (1.4 % faster at depth for 331 MiB of VRAM), `STRATA_SELECT_TWO_PASS` (22.8 s cold read against 21.7), and the `STRATA_PF_MXFP8` prompt-reading set (17.2 s cold read, but not exact).
+
+### 2026-12-21 window at temperature 0 (Strata 0.2.37, engine 0.1.89, v1.2.0)
 
 Update probes after 0.1.89: greedy math 561.1 t/s, 300-word essay 482.4 t/s, tool call 327.7 t/s, 34,125-token cold prefill 7,525 t/s and decode 303.5 t/s, draft acceptance 78.9%, contract ALL_PASS.
 
@@ -201,7 +240,9 @@ Three flags in the config were chosen by measurement, not by the engine's defaul
 - An engine A/B against llama.cpp or another runtime on these weights.
 - The publisher's 100-prompt refusal audit.
 - Cold load time. The loaded footprint is recorded; the time from start to `loaded: true` was not separately recorded.
-- General model quality. The 12-case battery is app-style and small, not a general benchmark.
+- General model quality. The 12-case battery and the 61-case harness are small and private, not a general benchmark.
+- A start at boot. The restarts were tested with a clean stop, a killed engine and a killed server, not with a reboot.
+- This repo's supervisor under a real engine stop. Its stop order was tested with a stub server and engine; the session numbers were measured with the server as the unit's main process.
 - The GPU power limit. The card is firmware-capped at 150 W and `nvidia-smi -pl` is refused, so a raise was not possible to test.
 - The PLE table memory lock. `LimitMEMLOCK=infinity` was measured at +0.6 % prose and +2.9 % reasoning, inside the run-to-run spread on a box with enough RAM that the table is never reclaimed.
 

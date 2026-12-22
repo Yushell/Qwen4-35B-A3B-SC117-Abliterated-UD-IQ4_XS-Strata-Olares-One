@@ -28,6 +28,13 @@
   "2048",
   "--conversation-cache-rewind-keep",
   "4096",
+  "--conversation-cache-slots",
+  "16",
+  "--conversation-spill-mib",
+  "131072",
+  "--conversation-spill-idle-s",
+  "900",
+  "--conversation-spill-persist",
   "--draft",
   "dflash2",
   "--draft-model",
@@ -43,6 +50,13 @@
   "--spec",
   "6"
  ],
+ "env": {
+  "STRATA_VHEAD_BITPLANE": "0",
+  "STRATA_SELECT_LONG": "1",
+  "STRATA_TOPK_MULTI": "1",
+  "STRATA_SCORES_DX": "1",
+  "STRATA_SELECT_F16_EXACT": "2"
+ },
  "cwd": "/opt/strata/components/control/0.1.89",
  "tokenizer": "/var/lib/strata-data/packs/qwen4-35b-a3b-abliterated-ud-iq4_xs/tokenizer",
  "model_name": "qwen4-35b-a3b-ud-iq4_xs",

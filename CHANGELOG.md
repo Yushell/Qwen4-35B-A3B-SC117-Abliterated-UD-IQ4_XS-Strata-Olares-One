@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.3.0 · 2026-12-21
+
+- **Faster at the temperatures real clients use.** Strata 0.2.37 turns on an output-head shortcut (`STRATA_VHEAD_BITPLANE`) that makes every request above temperature 0 run the head twice. v1.2.0 was tuned with temperature 0 probes only and shipped with it on. The config now turns it off in a new `env` block and adds four exact selection switches. Same text on all 13 requests: explanation **224.0 to 247.1 t/s**, code **279.8 to 304.9**, a 177,726-token session **232.5 to 271.0**, its cold read **23.4 to 21.7 s**. VRAM free at load 925 to 1,204 MiB.
+- **Sessions survive a restart.** `--conversation-spill-persist`, `--conversation-spill-mib 131072`, `--conversation-spill-idle-s 900` and `--conversation-cache-slots 16`. The 177,726-token session resumes in 1.9 s instead of a 21.7 s re-read. The saved files contain the conversations; see the README before enabling it on a shared machine.
+- **Unit and supervisor.** `Restart=always` with a back-off, `KillMode=mixed`, and a supervisor that stops the server before the engine. The earlier supervisor signalled the engine first, which loses unsaved sessions. The new stop order was tested with a stub server and engine.
+- New `scripts/sampled-probe.py`: decode speed at the server's default sampling with fixed seeds, with a before and after comparison that checks the text is the same.
+- Temperature 0 figures measured again on this config: 2,688-token answer 471.5 t/s (was 482.6), math 550.2 (562.9), JSON 518.5 (421.7), tool call 342.6 (330.1), 32.5K depth 303.6 (324.2). One essay prompt that gained most from the shortcut goes from 635.8 to 478.3.
+- Tested and not adopted: `STRATA_HC_SOA128` with `STRATA_GDN_PIPE_T8`, the BF16-selector pack on sampled requests, `--draft-conf 0.2 --spec 8`, `--kv-resident 65536`, `STRATA_SELECT_TWO_PASS`, and the `STRATA_PF_MXFP8` set (faster prompt reading, not exact).
+- README: the OCR check needs Pillow; the unit is enabled and lingers so that it starts at boot.
+- Results: persona replies removed from the two raw battery files (scores and timings unchanged), and a local address and local paths removed from three notes.
+- New records: `results/2026-12-21-sampled-window.md`, `results/sampled-window.json`, `results/sampled-probe-v1.3.0.json`, `results/verify-v1.3.0.md`.
+
 ## v1.2.0 · 2026-12-21
 
 - Engine and Control moved from Strata 0.1.77 / 0.1.78 to **Strata 0.1.89** (Strata 0.2.37, Control 0.1.89); config `cwd` and `vision.exe` updated, unit supervisor and build script point at `control/0.1.89`.
