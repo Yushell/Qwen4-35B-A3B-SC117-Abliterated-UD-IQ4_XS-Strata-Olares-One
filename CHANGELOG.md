@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.4.0 · 2026-12-24
+
+- Engine and Control moved from Strata 0.1.89 / Control 0.1.92 to **Control 0.1.94 and Qwen4 engine 0.1.94** (feed sequence 168); config `cwd` and `vision.exe` point at 0.1.94, unit supervisor and build script point at `control/0.1.94`. No lane setting changed.
+- Update benchmark on 0.1.94 against 0.1.89: text identical on all four greedy probes and 13/13 sampled requests; sampled speed level (explanation 245.1 t/s, code 304.6, Ari-style 255.7, 177K deep 272.0, greedy 453.7); greedy math 534.6, essay 449.9, JSON 489.5, tool call 332.7; 34K cold prefill 8,663 t/s (was 7,525), decode 283.8 vs 303.5 on the single cold pair; contract ALL_PASS both arms; VRAM free 1,343 MiB at load. `/metrics` `spec` reports 8 (was 17) with acceptance level.
+- New record: `results/2026-12-24-update-0194.md`.
+
 ## v1.3.0 · 2026-12-21
 
 - **Faster at the temperatures real clients use.** Strata 0.2.37 turns on an output-head shortcut (`STRATA_VHEAD_BITPLANE`) that makes every request above temperature 0 run the head twice. v1.2.0 was tuned with temperature 0 probes only and shipped with it on. The config now turns it off in a new `env` block and adds four exact selection switches. Same text on all 13 requests: explanation **224.0 to 247.1 t/s**, code **279.8 to 304.9**, a 177,726-token session **232.5 to 271.0**, its cold read **23.4 to 21.7 s**. VRAM free at load 925 to 1,204 MiB.

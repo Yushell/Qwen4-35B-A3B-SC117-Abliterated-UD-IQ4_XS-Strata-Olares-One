@@ -57,7 +57,7 @@
   "STRATA_SCORES_DX": "1",
   "STRATA_SELECT_F16_EXACT": "2"
  },
- "cwd": "/opt/strata/components/control/0.1.89",
+ "cwd": "/opt/strata/components/control/0.1.94",
  "tokenizer": "/var/lib/strata-data/packs/qwen4-35b-a3b-abliterated-ud-iq4_xs/tokenizer",
  "model_name": "qwen4-35b-a3b-ud-iq4_xs",
  "arch": "qwen4exp_q4_lite",
@@ -70,7 +70,7 @@
  "thinking": "on",
  "shape_title": "Qwen Qwen4-35B-A3B abliterated",
  "vision": {
-  "exe": "/opt/strata/components/shapes/q4_lite/engine/0.1.89-linux-x86_64-cuda-cuda13/strata-vision",
+  "exe": "/opt/strata/components/shapes/q4_lite/engine/0.1.94-linux-x86_64-cuda-cuda13/strata-vision",
   "mmproj": "/var/lib/strata-data/models/qwen4-35b-a3b/mmproj-BF16.gguf",
   "model": "/var/lib/strata-data/models/qwen4-35b-a3b-abliterated/trunk40-abliterated-UD-IQ4_XS.gguf",
   "gpu": false,

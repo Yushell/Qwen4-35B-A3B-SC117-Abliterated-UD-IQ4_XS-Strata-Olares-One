@@ -9,6 +9,7 @@
 | `vision-recheck.md` | (removed) the 524,288-window contract transcript; it lives in git history at v1.0.0 | n/a |
 | `contract-1m.md` | the 2026-12-10 contract and 60K needle at the 1,048,576 window, all checks pass (engine 0.1.77) | `LANE_URL=<lane> ./scripts/verify.sh` |
 | `contract-2026-12-21.md` | the 2026-12-21 contract at engine 0.1.89, all checks pass | `python3 scripts/contract.py --url <lane> --ctx 1048576` |
+| `2026-12-24-update-0194.md` | the 2026-12-24 update to Control 0.1.94 / engine 0.1.94: greedy probes, sampled suite, 34K depth and contract on both arms | `scripts/sampled-probe.py`, the probe prompts described in the file, and `scripts/contract.py` |
 | `2026-12-21-improvement-window.md` | the Strata 0.2.37 update probes, adopted prefill 8192 and rewind-keep 4096, and the rejected arms, all at temperature 0 | probe prompts described in the file |
 | `2026-12-21-sampled-window.md` | the v1.3.0 tuning record: normal temperatures, sessions across restarts, quality check | built from `sampled-window.json` and the runs named in the file |
 | `sampled-window.json` | every arm and request of that window | the probe behind `scripts/sampled-probe.py`, reading the engine log; the chat prompt is not shipped |

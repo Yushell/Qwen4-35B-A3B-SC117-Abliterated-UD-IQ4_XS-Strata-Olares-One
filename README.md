@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B · SC117 abliterated UD-IQ4_XS · Strata q4_lite on Olares One
 
-A serving recipe for **Qwen4-35B-A3B** (35B MoE, 3B active, 1M native context, vision) on a single **Olares One** (RTX 5090 Laptop, 24 GB VRAM, 91 GB RAM). The checkpoint is the **SC117 abliterated UD-IQ4_XS** tensor transplant, served by the **Strata 0.1.89 q4_lite** shape (Strata 0.2.37, Control 0.1.89) at the model's full **1,048,576 context**, with int8 KV streaming, DFlash2 drafting, CPU vision and an OpenAI-compatible API on `:8001`.
+A serving recipe for **Qwen4-35B-A3B** (35B MoE, 3B active, 1M native context, vision) on a single **Olares One** (RTX 5090 Laptop, 24 GB VRAM, 91 GB RAM). The checkpoint is the **SC117 abliterated UD-IQ4_XS** tensor transplant, served by the **Strata 0.1.94 q4_lite** shape (Control 0.1.94) at the model's full **1,048,576 context**, with int8 KV streaming, DFlash2 drafting, CPU vision and an OpenAI-compatible API on `:8001`.
 
 Everything here was measured on this hardware class in December 2026. The weights are not hosted here. This repo is the config, the unit, the probes and the measured record.
 
@@ -24,13 +24,13 @@ The full attribution list is at the end of this README.
 | Metric | Result |
 |---|---|
 | Served id | `qwen4-35b-a3b-ud-iq4_xs` (one request at a time) |
-| Engine | Strata **0.1.89** (Strata 0.2.37, Control 0.1.89), q4_lite shape, sm_120, CUDA 13.0 |
+| Engine | Strata **0.1.94** (Control 0.1.94), q4_lite shape, sm_120, CUDA 13.0 |
 | Context | **1,048,576**, the model's native window |
-| Decode at normal temperatures, DFlash2 | **247 t/s** on a technical explanation, **304 t/s** on code, **267 to 271 t/s** inside a 177,726-token session (server default sampling, fixed seeds, `scripts/sampled-probe.py`) |
-| Decode at temperature 0, DFlash2 | **471.5 t/s** on a 2,688-token answer, **550.2 t/s** on math, **518.5 t/s** on JSON, **342.6 t/s** on a tool call |
+| Decode at normal temperatures, DFlash2 | **245 t/s** on a technical explanation, **305 t/s** on code, **266 to 272 t/s** inside a 177,726-token session (server default sampling, fixed seeds, `scripts/sampled-probe.py`; engine 0.1.94, 2026-12-24) |
+| Decode at temperature 0, DFlash2 | **449.9 t/s** on a 2,688-token answer, **534.6 t/s** on math, **489.5 t/s** on JSON, **332.7 t/s** on a tool call (engine 0.1.94, 2026-12-24; on 0.1.89: 468.1, 541.4, 404.0, 321.2) |
 | Decode, 512-token replies at c1 through c8, no drafter (0.1.74) | **187.6 to 189.1 t/s** (llmapibenchmark, 48-token prompt); the lane is single-slot, so c>1 queues |
-| Decode at depth, temperature 0 | **303.6 t/s** at 32.5K cold depth, **292.1 t/s** at 60K; older 0.1.77: **198.2 t/s** at 635,094, **153.3 t/s** at 1,012,493 |
-| Prefill at depth | **8,719 t/s** on 32,469 tokens, **8,674 t/s** on 60,068, **8,206 t/s** on 177,726 (21.7 s); older 0.1.77: **6,807 t/s** at 31,939, **4,021 t/s** at 635,094, **3,107 t/s** at 1,012,493 |
+| Decode at depth, temperature 0 | **283.8 t/s** at 34K cold depth on 0.1.94 (2026-12-24; 303.6 at 32.5K on 0.1.89), **292.1 t/s** at 60K; older 0.1.77: **198.2 t/s** at 635,094, **153.3 t/s** at 1,012,493 |
+| Prefill at depth | **8,663 t/s** at 34,270 tokens cold on 0.1.94 (2026-12-24); 8,719 t/s on 32,469, 8,674 on 60,068, 8,206 on 177,726 (21.7 s) on 0.1.89; older 0.1.77: **6,807 t/s** at 31,939, **4,021 t/s** at 635,094, **3,107 t/s** at 1,012,493 |
 | Prefill, short prompts | **6,886 t/s** on 3,658 tokens (5,279.7 on 0.1.74) |
 | Session after a restart | a 177,726-token session resumes in **1.9 s** instead of a 21.7 s re-read, after a clean stop and after a killed server |
 | Long context | needles **exact at 31,939, 635,094, 1,001,729 and 1,012,493 tokens** on 0.1.77 (2026-12-10; not re-run on 0.1.89); the deepest run puts the code at **97 % depth**, 30,000 tokens from the end of the prompt. The contract, the 60K needle and the 32.5K depth probe pass on this config |
@@ -40,7 +40,7 @@ The full attribution list is at the end of this README.
 | Weights | SC117 UD-IQ4_XS shard 1 **20.52 GB**, stock shard 2 **11.52 GB**, mmproj **0.90 GB**; pack **782 MiB** |
 | DFlash2 drafter | **222.7 MB** packed (`--q4_0 --q4_0-selector`), 106,299-token draft vocabulary |
 | Host RAM while loaded | **46.5 GiB** process-tree RSS with saved sessions in RAM (44.4 GiB on a fresh start of v1.2.0; 38.9 GiB at 524,288 on 0.1.74) |
-| GPU VRAM while loaded | **22,596 MiB** engine VRAM (22,829 MiB whole GPU) of 24,463 MiB, **1,204 MiB free** at load; 1,026 MiB free after a deep session |
+| GPU VRAM while loaded | **22,686 MiB** whole GPU of 24,463 MiB, **1,343 MiB free** at load on 0.1.94 (2026-12-24; 22,829 / 1,204 on 0.1.89); 1,026 MiB free after a deep session |
 | KV in pinned host RAM | **10.31 GiB** at 1M (5.16 GiB at 524,288) |
 | Expert cache | **10,240 of 10,240** slots, the complete expert set |
 | Pack | 901 tensors, 252 served natively, dense.bin **809,652,736 bytes** |
@@ -69,7 +69,7 @@ This recipe publishes the path that was measured. It does not claim an engine A/
 
 ## Build the pack
 
-Prerequisites: Strata 0.1.89 installed with the q4_lite shape, CUDA 13.0, the `hf` CLI, about 33 GB of free disk, and the control component's Python at `control/0.1.89/python/bin/python3.12`.
+Prerequisites: Strata 0.1.94 installed with the q4_lite shape, CUDA 13.0, the `hf` CLI, about 33 GB of free disk, and the control component's Python at `control/0.1.94/python/bin/python3.12`.
 
 The script is the transcription of the commands that produced the measured pack. Run it on the serving machine:
 
@@ -176,7 +176,11 @@ If you set a custom name such as `qwen4-35b-a3b-abliterated-ud-iq4_xs`, `qwen4_f
 
 ## Tuning this lane
 
-The tuning flags and switches in the config come from three measured windows on the same card. The newest comes first.
+The tuning flags and switches in the config come from four measured windows on the same card. The newest comes first.
+
+### 2026-12-24 update (engine 0.1.94, v1.4.0)
+
+Control and the Qwen4 q4_lite engine moved 0.1.92/0.1.89 to 0.1.94. The config is v1.3.0 with only `cwd` and `vision.exe` moved to the 0.1.94 folders. Greedy probes at temperature 0 kept identical text on all four prompts; sampled speed is level: explanation 246.9 to 245.1 t/s, code 305.0 to 304.6, Ari-style 254.1 to 255.7, 177K session 266.1 to 272.0, greedy essay 468.9 to 453.7, with 13/13 sampled requests hashing the same. Greedy math 541.4 to 534.6 t/s, essay 468.1 to 449.9, JSON-only 404.0 to 489.5, tool call 321.2 to 332.7. 34K cold prefill 8,663 t/s (was 7,525 on 0.1.89); decode on that single cold pair 283.8 vs 303.5 t/s; contract ALL_PASS both arms. `/metrics` `spec` reports 8 (was 17) with acceptance and tokens per window level. VRAM free at load 1,343 MiB (was 1,275). Record: `results/2026-12-24-update-0194.md`.
 
 ### 2026-12-21 sampled window (engine 0.1.89, v1.3.0)
 
