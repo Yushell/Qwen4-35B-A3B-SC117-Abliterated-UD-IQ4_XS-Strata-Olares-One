@@ -1,5 +1,8 @@
 # Qwen4-35B-A3B · SC117 abliterated UD-IQ4_XS · Strata q4_lite on Olares One
 
+> [!NOTE]
+> A companion recipe in this family serves the SC117 abliterated **GSQ-RCO-IQ3_XXS** pack on the same Strata 0.1.94 q4_lite shape: [Qwen4-35B-A3B-SC117-Abliterated-GSQ-RCO-IQ3_XXS-Strata-Olares-One](https://github.com/Yushell/Qwen4-35B-A3B-SC117-Abliterated-GSQ-RCO-IQ3_XXS-Strata-Olares-One). This repository stays as the **UD-IQ4_XS** recipe and its measured record.
+
 A serving recipe for **Qwen4-35B-A3B** (35B MoE, 3B active, 1M native context, vision) on a single **Olares One** (RTX 5090 Laptop, 24 GB VRAM, 91 GB RAM). The checkpoint is the **SC117 abliterated UD-IQ4_XS** tensor transplant, served by the **Strata 0.1.94 q4_lite** shape (Control 0.1.94) at the model's full **1,048,576 context**, with int8 KV streaming, DFlash2 drafting, CPU vision and an OpenAI-compatible API on `:8001`.
 
 Everything here was measured on this hardware class in December 2026. The weights are not hosted here. This repo is the config, the unit, the probes and the measured record.

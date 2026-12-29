@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.5.0 · 2026-12-28
+
+- Companion recipe in the same family: the SC117 abliterated **GSQ-RCO-IQ3_XXS** pack on the same Strata 0.1.94 q4_lite shape and config, https://github.com/Yushell/Qwen4-35B-A3B-SC117-Abliterated-GSQ-RCO-IQ3_XXS-Strata-Olares-One. Measured against this UD-IQ4_XS arm on the same engine and settings (2026-12-28): sampled bench 248.9 to 269.3 t/s, code 306.1 to 328.6, Ari-style 250.0 to 265.6, 177K deep session 269.2 to 344.6, greedy temperature 0 475.6 to 487.7; VRAM free at load 1,286 to 6,608 MiB. This repository stays as the UD-IQ4_XS recipe; no config, unit or measurement changed.
+
 ## v1.4.0 · 2026-12-24
 
 - Engine and Control moved from Strata 0.1.89 / Control 0.1.92 to **Control 0.1.94 and Qwen4 engine 0.1.94** (feed sequence 168); config `cwd` and `vision.exe` point at 0.1.94, unit supervisor and build script point at `control/0.1.94`. No lane setting changed.
