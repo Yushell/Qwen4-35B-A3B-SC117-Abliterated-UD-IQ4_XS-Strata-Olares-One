@@ -1,9 +1,11 @@
 # Qwen4-35B-A3B · SC117 abliterated UD-IQ4_XS · Strata q4_lite on Olares One
 
 > [!NOTE]
-> A companion recipe in this family serves the SC117 abliterated **GSQ-RCO-IQ3_XXS** pack on the same Strata 0.1.94 q4_lite shape: [Qwen4-35B-A3B-SC117-Abliterated-GSQ-RCO-IQ3_XXS-Strata-Olares-One](https://github.com/Yushell/Qwen4-35B-A3B-SC117-Abliterated-GSQ-RCO-IQ3_XXS-Strata-Olares-One). This repository stays as the **UD-IQ4_XS** recipe and its measured record.
+> A companion recipe in this family serves the SC117 abliterated **GSQ-RCO-IQ3_XXS** pack on the same Strata 0.2.47 q4_lite shape (and is the live lane since 2026-12-28): [Qwen4-35B-A3B-SC117-Abliterated-GSQ-RCO-IQ3_XXS-Strata-Olares-One](https://github.com/Yushell/Qwen4-35B-A3B-SC117-Abliterated-GSQ-RCO-IQ3_XXS-Strata-Olares-One). This repository stays as the **UD-IQ4_XS** recipe and its measured record.
 
-A serving recipe for **Qwen4-35B-A3B** (35B MoE, 3B active, 1M native context, vision) on a single **Olares One** (RTX 5090 Laptop, 24 GB VRAM, 91 GB RAM). The checkpoint is the **SC117 abliterated UD-IQ4_XS** tensor transplant, served by the **Strata 0.1.94 q4_lite** shape (Control 0.1.94) at the model's full **1,048,576 context**, with int8 KV streaming, DFlash2 drafting, CPU vision and an OpenAI-compatible API on `:8001`.
+A serving recipe for **Qwen4-35B-A3B** (35B MoE, 3B active, 1M native context, vision) on a single **Olares One** (RTX 5090 Laptop, 24 GB VRAM, 91 GB RAM). The checkpoint is the **SC117 abliterated UD-IQ4_XS** tensor transplant, served by the **Strata 0.2.47 q4_lite** shape (Control 0.1.99, engine 0.1.99) at the model's full **1,048,576 context**, with int8 KV streaming, DFlash2 drafting, CPU vision and an OpenAI-compatible API on `:8001`.
+
+Updated 2026-12-30: engine and Control 0.1.99 (Strata 0.2.47) shared q4_lite engine; this arm was not re-measured on 0.2.47 (the 0.2.47 window ran on the companion GSQ-RCO arm: `results/2026-12-30-strata-0.2.47-window.md` in that repository; numbers below stay the 0.1.94 measurements).
 
 Everything here was measured on this hardware class in December 2026. The weights are not hosted here. This repo is the config, the unit, the probes and the measured record.
 
@@ -27,7 +29,7 @@ The full attribution list is at the end of this README.
 | Metric | Result |
 |---|---|
 | Served id | `qwen4-35b-a3b-ud-iq4_xs` (one request at a time) |
-| Engine | Strata **0.1.94** (Control 0.1.94), q4_lite shape, sm_120, CUDA 13.0 |
+| Engine | Strata **0.2.47** (Control 0.1.99, engine 0.1.99), q4_lite shape, sm_120, CUDA 13.0 (rows dated 2026-12-24 in this table were measured on 0.1.94) |
 | Context | **1,048,576**, the model's native window |
 | Decode at normal temperatures, DFlash2 | **245 t/s** on a technical explanation, **305 t/s** on code, **266 to 272 t/s** inside a 177,726-token session (server default sampling, fixed seeds, `scripts/sampled-probe.py`; engine 0.1.94, 2026-12-24) |
 | Decode at temperature 0, DFlash2 | **449.9 t/s** on a 2,688-token answer, **534.6 t/s** on math, **489.5 t/s** on JSON, **332.7 t/s** on a tool call (engine 0.1.94, 2026-12-24; on 0.1.89: 468.1, 541.4, 404.0, 321.2) |
@@ -72,7 +74,7 @@ This recipe publishes the path that was measured. It does not claim an engine A/
 
 ## Build the pack
 
-Prerequisites: Strata 0.1.94 installed with the q4_lite shape, CUDA 13.0, the `hf` CLI, about 33 GB of free disk, and the control component's Python at `control/0.1.94/python/bin/python3.12`.
+Prerequisites: Strata 0.2.47 installed with the q4_lite shape, CUDA 13.0, the `hf` CLI, about 33 GB of free disk, and the control component's Python at `control/0.1.99/python/bin/python3.12` (the recipe was first written on 0.1.94; engine paths follow `control/<ver>` and `engine/<ver>`).
 
 The script is the transcription of the commands that produced the measured pack. Run it on the serving machine:
 

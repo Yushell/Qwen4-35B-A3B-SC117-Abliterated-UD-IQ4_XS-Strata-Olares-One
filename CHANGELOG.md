@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.6.0 · 2026-12-30
+
+- Engine and Control moved to **Strata 0.2.47** (Control 0.1.99, Qwen4 engine 0.1.99): config `cwd` and `vision.exe`, unit supervisor `CONTROL_DIR`, and `scripts/build-pack.sh` `CTL` now point at 0.1.99. No lane setting changed (1M context, DFlash2, kv-resident 32768, prefill 8192, cache flags, env block stay).
+- This UD-IQ4_XS arm was not re-measured on 0.2.47. The measured 0.2.47 window ran on the companion GSQ-RCO-IQ3_XXS arm on the same q4_lite shape: sampled explain 269.0 vs 262.0 t/s (+2.7 %), code 329.1 vs 316.8 (+3.9 %), greedy essay 456.0 vs 506.5 (-10.0 %, new text), 60K needle decode 238.1 vs 244.8 (-2.7 %), quality panel equal within noise, contract ALL_PASS. Record: https://github.com/Yushell/Qwen4-35B-A3B-SC117-Abliterated-GSQ-RCO-IQ3_XXS-Strata-Olares-One/blob/main/results/2026-12-30-strata-0.2.47-window.md . Numbers in Results below remain the 0.1.94 measurements and their dates.
+- Rollback: the 0.1.94 components stay on disk; point the config/unit back to `control/0.1.94` and `engine/0.1.94-linux-x86_64-cuda-cuda13`.
+
+
 ## v1.5.0 · 2026-12-28
 
 - Companion recipe in the same family: the SC117 abliterated **GSQ-RCO-IQ3_XXS** pack on the same Strata 0.1.94 q4_lite shape and config, https://github.com/Yushell/Qwen4-35B-A3B-SC117-Abliterated-GSQ-RCO-IQ3_XXS-Strata-Olares-One. Measured against this UD-IQ4_XS arm on the same engine and settings (2026-12-28): sampled bench 248.9 to 269.3 t/s, code 306.1 to 328.6, Ari-style 250.0 to 265.6, 177K deep session 269.2 to 344.6, greedy temperature 0 475.6 to 487.7; VRAM free at load 1,286 to 6,608 MiB. This repository stays as the UD-IQ4_XS recipe; no config, unit or measurement changed.
